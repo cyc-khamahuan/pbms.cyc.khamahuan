@@ -927,17 +927,34 @@ const CACHE = {
 /* API & Core Helpers */
 async function rawCall(action, payload, silent) {
   const url = CFG.apiUrl;
-  const body = JSON.stringify({ action: action, token: S.token || '', payload: payload || {} });
+  const reqObj = { action: action, token: S.token || '', payload: payload || {} };
+  const body = JSON.stringify(reqObj);
   if (!silent) showTopProgress(true);
   try {
-    const res = await fetch(url, {
-      method: 'POST',
-      mode: 'cors',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: body
-    });
-    const text = await res.text();
+    let text = '';
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        mode: 'cors',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: body
+      });
+      text = await res.text();
+    } catch (postErr) {
+      // Fallback: ลองส่งแบบ GET สำหรับเบราว์เซอร์มือถือที่บล็อก POST Redirect
+      const qs = new URLSearchParams({
+        action: action,
+        token: S.token || '',
+        payload: JSON.stringify(payload || {})
+      }).toString();
+      const resGet = await fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + qs, {
+        method: 'GET',
+        mode: 'cors',
+        redirect: 'follow'
+      });
+      text = await resGet.text();
+    }
     let json;
     try { json = JSON.parse(text); } catch (e) { throw new Error('ไม่สามารถอ่านข้อมูลตอบกลับจากเซิร์ฟเวอร์ได้'); }
     if (!json || json.ok === false) {
