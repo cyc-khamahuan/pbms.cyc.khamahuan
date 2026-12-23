@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EA580C">
+<title>ระบบติดตามงบประมาณและบริหารจัดการโครงการ | CYC KHAMAฤHUAN</title>
+<link rel="icon" type="image/png" href="https://i.postimg.cc/2SmTtFcc/CYC-KHAM-png-%281%29.png">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/2SmTtFcc/CYC-KHAM-png-%281%29.png">
+<script>
+window.addEventListener('error', function (ev) {
+  var b = document.getElementById('bootErr');
+  if (b) {
+    b.textContent = 'เกิดข้อผิดพลาดในการโหลดหน้าเว็บ: ' + (ev.message || 'ไม่ทราบสาเหตุ') + ' (กรุณารีเฟรชหน้า)';
+    b.classList.remove('hidden');
+  }
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://i.postimg.cc" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script async src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+:root {
+  --bg: #FAF7F4;
+  --bg-subtle: #F3EDE7;
+  --card: #FFFFFF;
+  --pri: #F97316;
+  --pri-d: #C2410C;
+  --pri-m: #EA580C;
+  --pri-l: #FFF3E6;
+  --pri-ring: rgba(249, 115, 22, 0.22);
+  --bd: #E8DFD5;
+  --bd-strong: #D6C7B8;
+  --tx: #1C1917;
+  --tx2: #57534E;
+  --tx3: #78716C;
+  --ok: #15803D;
+  --ok-bg: #DCFCE7;
+  --warn: #B45309;
+  --warn-bg: #FEF3C7;
+  --err: #B91C1C;
+  --err-bg: #FEE2E2;
+  --info: #1D4ED8;
+  --info-bg: #DBEAFE;
+  --sh-sm: 0 4px 12px -2px rgba(28, 25, 23, 0.05), 0 2px 4px -2px rgba(28, 25, 23, 0.03);
+  --sh-md: 0 10px 28px -6px rgba(194, 65, 12, 0.08), 0 4px 10px -4px rgba(28, 25, 23, 0.04);
+  --sh-lg: 0 24px 60px -12px rgba(28, 25, 23, 0.18);
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r: 18px;
+  --r-lg: 24px;
+  --sw: 272px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+html, body {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: 'Mitr', sans-serif; font-weight: 500; margin: 0; }
+a { color: var(--pri-d); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+
+/* Buttons */
+.btn {
+  font-family: 'Mitr', sans-serif;
+  font-weight: 400;
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 16px;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-pri { background: linear-gradient(135deg, var(--pri), var(--pri-d)); color: #fff; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28); }
+.btn-pri:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.btn-ghost { background: var(--pri-l); color: var(--pri-d); }
+.btn-ghost:hover { background: #FED7AA; }
+.btn-ok { background: var(--ok); color: #fff; }
+.btn-err { background: var(--err); color: #fff; }
+.btn-info { background: var(--info); color: #fff; }
+.btn-sm { padding: 6px 12px; min-height: 34px; font-size: 13px; border-radius: 10px; }
+.btn-block { width: 100%; }
+
+.ibtn {
+  border: 1px solid transparent;
+  background: var(--pri-l);
+  color: var(--pri-d);
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+  flex-shrink: 0;
+}
+.ibtn:hover { background: #FED7AA; transform: translateY(-1px); }
+.i-ok { background: var(--ok-bg); color: var(--ok); }
+.i-err { background: var(--err-bg); color: var(--err); }
+.i-info { background: var(--info-bg); color: var(--info); }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.b-gray { background: #F5F5F4; color: #57534E; }
+.b-ok { background: var(--ok-bg); color: var(--ok); }
+.b-warn { background: var(--warn-bg); color: var(--warn); }
+.b-err { background: var(--err-bg); color: var(--err); }
+.b-info { background: var(--info-bg); color: var(--info); }
+.b-pri { background: var(--pri-l); color: var(--pri-d); }
+
+/* Login View */
+.login-wrap {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 10% 10%, #FFEDD5 0, transparent 42%), radial-gradient(circle at 90% 90%, #FED7AA 0, transparent 42%), var(--bg);
+}
+.login-card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lg);
+  padding: 36px 32px 28px;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  border: 1px solid var(--bd);
+  position: relative;
+  overflow: hidden;
+}
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #FB923C, #EA580C, #C2410C);
+}
+.login-logo {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  border-radius: 22px;
+  background: #FFF7ED;
+  padding: 6px;
+  border: 1px solid var(--bd);
+  display: block;
+}
+.login-title { margin: 0 0 6px; line-height: 1.35; }
+.login-title .l1 { display: block; font-size: 24px; color: var(--pri-d); }
+.login-title .l2 { display: block; font-size: 17px; color: #9A3412; font-weight: 400; }
+.login-card .sub { color: var(--tx2); margin: 4px 0 22px; font-size: 14.5px; }
+.login-card .field { text-align: left; }
+.ipt-icon { position: relative; }
+.ipt-icon > i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--tx3); font-size: 16px; }
+.ipt-icon input { padding-left: 40px !important; }
+.eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--tx3); cursor: pointer; padding: 6px; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--tx3); margin: 16px 0; font-size: 13px; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--bd); }
+.login-card .foot { color: var(--tx3); font-size: 12px; margin-top: 20px; line-height: 1.5; }
+.boot-err { background: var(--err-bg); color: var(--err); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: 13.5px; text-align: left; }
+
+/* Forms */
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; min-width: 0; }
+.field label { font-weight: 600; font-size: 14px; color: var(--tx); }
+.req { color: var(--err); }
+input, select, textarea {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 15px;
+  border: 1.5px solid var(--bd);
+  border-radius: 12px;
+  padding: 9px 12px;
+  min-height: 42px;
+  background: #fff;
+  color: var(--tx);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--pri); box-shadow: 0 0 0 3px var(--pri-ring); }
+textarea { resize: vertical; min-height: 84px; }
+.hint { color: var(--tx3); font-size: 12.5px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+
+/* App Shell */
+#appView { width: 100%; max-width: 100%; overflow-x: hidden; }
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sw);
+  background: var(--card);
+  border-right: 1px solid var(--bd);
+  display: flex;
+  flex-direction: column;
+  z-index: 45;
+  transition: transform 0.25s var(--ease);
+  box-shadow: 2px 0 18px rgba(28, 25, 23, 0.03);
+}
+body.side-collapsed .sidebar { transform: translateX(-100%); }
+body.side-collapsed .main { margin-left: 0; width: 100%; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 18px 16px; border-bottom: 1px solid var(--bd); }
+.brand img { width: 46px; height: 46px; object-fit: contain; border-radius: 12px; background: #FFF7ED; padding: 3px; border: 1px solid var(--bd); flex-shrink: 0; }
+.brand b { font-family: 'Mitr', sans-serif; color: var(--pri-d); display: block; font-weight: 500; font-size: 15px; line-height: 1.25; }
+.brand small { color: var(--tx3); font-size: 12px; }
+#nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.nav-g { font-size: 11.5px; color: var(--tx3); padding: 14px 12px 6px; font-weight: 700; letter-spacing: 0.02em; }
+.nav-i {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: var(--tx);
+  cursor: pointer;
+  margin-bottom: 4px;
+  font-family: 'Mitr', sans-serif;
+  font-weight: 400;
+  font-size: 14.5px;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+.nav-i i { font-size: 18px; color: var(--tx3); width: 20px; text-align: center; }
+.nav-i:hover { background: var(--pri-l); color: var(--pri-d); }
+.nav-i:hover i { color: var(--pri-d); }
+.nav-i.active { background: linear-gradient(135deg, var(--pri), var(--pri-d)); color: #fff; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28); }
+.nav-i.active i { color: #fff; }
+
+.main {
+  margin-left: var(--sw);
+  width: calc(100% - var(--sw));
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.25s var(--ease), width 0.25s var(--ease);
+  min-width: 0;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(250, 247, 244, 0.92);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 24px;
+  border-bottom: 1px solid var(--bd);
+}
+.tb-title { flex: 1; min-width: 0; }
+.tb-title h1 { font-size: 20px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-title small { color: var(--tx2); font-size: 12.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-user { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pri), var(--pri-d));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Mitr', sans-serif;
+  cursor: pointer;
+  overflow: hidden;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.22);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.u-info { line-height: 1.25; cursor: pointer; }
+.u-info b { display: block; font-size: 14px; }
+.u-info small { color: var(--tx3); font-size: 12px; }
+.content { padding: 24px 26px 48px; flex: 1; max-width: 1560px; width: 100%; min-width: 0; margin: 0 auto; overflow-x: hidden; }
+.overlay { display: none; position: fixed; inset: 0; background: rgba(28, 25, 23, 0.42); backdrop-filter: blur(2px); z-index: 40; }
+.app-foot { padding: 16px 24px; text-align: center; font-size: 12.5px; color: var(--tx3); border-top: 1px solid var(--bd); background: rgba(255, 255, 255, 0.65); }
+
+/* Cards, Filters & KPIs */
+.card {
+  background: var(--card);
+  border-radius: var(--r);
+  box-shadow: var(--sh-sm);
+  border: 1px solid var(--bd);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.card-t { font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.card-t i { color: var(--pri); }
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.page-head h2 { font-size: 22px; }
+.page-head p { margin: 3px 0 0; color: var(--tx2); font-size: 14px; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
+.filters .f { display: flex; flex-direction: column; gap: 4px; min-width: 150px; flex: 1; }
+.filters .f label { font-size: 12.5px; color: var(--tx2); font-weight: 600; }
+.filters select, .filters input { padding: 8px 10px; min-height: 38px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; width: 100%; min-width: 0; }
+.kpi {
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  box-shadow: var(--sh-sm);
+  border: 1px solid var(--bd);
+  min-width: 0;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.kpi:hover { transform: translateY(-2px); box-shadow: var(--sh-md); }
+.kpi-ic { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.kpi small { color: var(--tx2); font-size: 12.5px; display: block; }
+.kpi b { font-family: 'Mitr', sans-serif; font-size: 20px; font-weight: 500; display: block; font-variant-numeric: tabular-nums; word-break: break-word; }
+.kpi span { font-size: 12px; color: var(--tx3); }
+.k-pri .kpi-ic { background: var(--pri-l); color: var(--pri-d); }
+.k-ok .kpi-ic { background: var(--ok-bg); color: var(--ok); }
+.k-warn .kpi-ic { background: var(--warn-bg); color: var(--warn); }
+.k-err .kpi-ic { background: var(--err-bg); color: var(--err); }
+.k-info .kpi-ic { background: var(--info-bg); color: var(--info); }
+
+.chart-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; width: 100%; min-width: 0; }
+.chart-grid .span2 { grid-column: 1 / -1; }
+.ch { position: relative; height: 280px; width: 100%; min-width: 0; overflow: hidden; }
+.list-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; width: 100%; min-width: 0; }
+.mini-list { display: flex; flex-direction: column; gap: 9px; min-width: 0; width: 100%; }
+.mini {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #FFFBF7;
+  border: 1px solid var(--bd);
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+}
+.mini:hover { background: var(--pri-l); }
+.mini b { display: block; font-weight: 600; font-size: 14px; }
+.mini small { color: var(--tx3); font-size: 12.5px; }
+.empty { text-align: center; color: var(--tx3); padding: 26px 16px; }
+
+/* Tables */
+.dt-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.search { position: relative; flex: 1; max-width: 340px; min-width: 200px; }
+.search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--tx3); }
+.search input { padding-left: 36px; min-height: 38px; }
+.dt-right { display: flex; gap: 8px; align-items: center; }
+.dt-right select { width: auto; min-height: 38px; padding: 6px 10px; }
+.table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--bd); width: 100%; -webkit-overflow-scrolling: touch; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { background: #FFF4EA; color: #9A3412; font-family: 'Mitr', sans-serif; font-weight: 500; text-align: left; padding: 11px 12px; white-space: nowrap; font-size: 13.5px; }
+.tbl th.sortable { cursor: pointer; }
+.tbl th.sortable:hover { color: var(--pri); }
+.tbl td { padding: 10px 12px; border-top: 1px solid var(--bd); vertical-align: middle; }
+.tbl tr:hover td { background: #FFFBF7; }
+.tbl .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tbl .nowrap { white-space: nowrap; }
+.dt-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 8px; color: var(--tx3); font-size: 13px; }
+.pager { display: flex; gap: 4px; }
+.pager button { border: 1px solid var(--bd); background: #fff; border-radius: 9px; min-width: 34px; height: 32px; cursor: pointer; color: var(--tx); }
+.pager button.on { background: var(--pri); color: #fff; border-color: var(--pri); }
+.pager button:disabled { opacity: 0.4; cursor: default; }
+.pbar { height: 8px; background: #F0EAE4; border-radius: 99px; overflow: hidden; min-width: 80px; }
+.pbar span { display: block; height: 100%; background: linear-gradient(90deg, #FDBA74, var(--pri)); border-radius: 99px; }
+.pcell { display: flex; align-items: center; gap: 8px; }
+.pcell small { min-width: 36px; color: var(--tx2); font-variant-numeric: tabular-nums; }
+
+/* Project Detail & Tabs */
+.dh-top { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.code { color: var(--pri-d); font-weight: 700; font-size: 13px; }
+.dh-top h2 { font-size: 21px; margin: 4px 0 8px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini-kpi { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.mini-kpi div { background: #FFFBF7; border: 1px solid var(--bd); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+.mini-kpi small { color: var(--tx2); font-size: 12px; display: block; }
+.mini-kpi b { font-family: 'Mitr', sans-serif; font-weight: 500; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.tab { border: 1px solid var(--bd); background: #fff; border-radius: 12px; padding: 8px 14px; cursor: pointer; font-family: 'Mitr', sans-serif; font-size: 13.5px; color: var(--tx2); }
+.tab.on { background: var(--pri); color: #fff; border-color: var(--pri); }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.info-grid div { background: #FFFBF7; border-radius: 12px; padding: 10px 14px; border: 1px solid var(--bd); min-width: 0; }
+.info-grid .full { grid-column: 1 / -1; }
+.info-grid small { color: var(--tx2); display: block; font-size: 12.5px; font-weight: 600; }
+.info-grid p { margin: 3px 0 0; white-space: pre-wrap; word-break: break-word; }
+.cmt { border-left: 4px solid var(--pri); background: #FFFBF7; padding: 10px 14px; border-radius: 10px; margin-bottom: 10px; }
+.cmt small { color: var(--tx3); }
+.tb-actions { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+
+/* Profile */
+.profile-box { display: flex; flex-direction: column; gap: 14px; }
+.wu { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.wu-av { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, var(--pri), var(--pri-d)); color: #fff; font-family: 'Mitr', sans-serif; font-size: 32px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.wu-av img { width: 100%; height: 100%; object-fit: cover; }
+.wu table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.wu td { padding: 7px 8px; border-bottom: 1px dashed var(--bd); }
+.wu td:first-child { color: var(--tx2); width: 38%; }
+.sec-title { font-family: 'Mitr', sans-serif; font-size: 15.5px; color: var(--pri-d); margin: 8px 0 2px; border-bottom: 1.5px solid var(--bd); padding-bottom: 4px; }
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 25, 23, 0.48);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+  overflow-y: auto;
+}
+.modal.show { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: 22px;
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--sh-lg);
+  animation: pop 0.2s var(--ease);
+}
+.modal-box.wide { max-width: 880px; }
+@keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--bd); flex-shrink: 0; }
+.modal-head h3 { font-size: 18px; color: var(--pri-d); }
+.modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; min-height: 0; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--bd); flex-shrink: 0; }
+
+/* Evidence Camera & Preview */
+.ev-box { border: 1.5px dashed var(--bd-strong); background: #FFFBF7; border-radius: 14px; padding: 14px; margin-top: 4px; }
+.ev-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ev-cam-wrap { margin-top: 12px; background: #1C1917; border-radius: 12px; overflow: hidden; position: relative; }
+.ev-cam-wrap video { width: 100%; max-height: 300px; object-fit: cover; display: block; }
+.ev-cam-bar { display: flex; justify-content: center; gap: 10px; padding: 10px; background: rgba(28, 25, 23, 0.9); }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-top: 12px; }
+.ev-item { position: relative; border: 1px solid var(--bd); border-radius: 10px; overflow: hidden; background: #fff; text-align: center; }
+.ev-item img { width: 100%; height: 92px; object-fit: cover; display: block; }
+.ev-file-ic { height: 92px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--pri); background: var(--pri-l); }
+.ev-name { font-size: 11px; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tx2); }
+.ev-del { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(185, 28, 28, 0.92); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+/* Official Thai Government Memo Report */
+#printArea { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.paper {
+  background: #fff;
+  color: #1C1917;
+  max-width: 210mm;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  box-shadow: var(--sh-sm);
+  font-family: 'Sarabun', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+.rpt-simple-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--pri-l);
+}
+.rpt-simple-head img { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; background: #FFF7ED; padding: 4px; border: 1px solid var(--bd); flex-shrink: 0; }
+.rpt-simple-head h2 { font-family: 'Mitr', sans-serif; font-size: 20px; font-weight: 500; color: var(--pri-d); margin: 0 0 2px; }
+.rpt-simple-head .rpt-meta { font-size: 13px; color: var(--tx2); }
+.paper h4 { font-family: 'Mitr', sans-serif; font-size: 15px; font-weight: 500; color: var(--pri-d); margin: 16px 0 8px; page-break-after: avoid; }
+.rp-p { margin: 0 0 10px; word-break: break-word; line-height: 1.6; font-size: 14.5px; color: var(--tx); }
+.paper table.rpt-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 13.5px; page-break-inside: auto; }
+.paper table.rpt-tbl tr { page-break-inside: avoid; }
+.paper table.rpt-tbl th, .paper table.rpt-tbl td { border: 1px solid var(--bd); padding: 7px 10px; vertical-align: top; word-break: break-word; }
+.paper table.rpt-tbl th { background: #FFF4EA; font-family: 'Mitr', sans-serif; font-weight: 500; text-align: center; color: #9A3412; }
+.paper table.rpt-tbl th.r, .paper table.rpt-tbl td.r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.paper table.rpt-tbl th.c, .paper table.rpt-tbl td.c { text-align: center; }
+.paper .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.paper figure { margin: 0; border: 1px solid var(--bd); border-radius: 8px; padding: 6px; text-align: center; page-break-inside: avoid; }
+.paper figure img { width: 100%; height: 160px; object-fit: cover; display: block; margin-bottom: 5px; border-radius: 6px; }
+.paper figcaption { font-size: 12px; color: var(--tx2); }
+.paper-foot { margin-top: 20px; padding-top: 8px; border-top: 1px dashed var(--bd-strong); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--tx3); page-break-inside: avoid; }
+
+/* Loading, Progress, Skeleton & Toast */
+.top-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 250; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.top-progress.show { opacity: 1; background: linear-gradient(90deg, #FDBA74, var(--pri), var(--pri-d), #FDBA74); background-size: 200% 100%; animation: tpbar 1.1s linear infinite; }
+@keyframes tpbar { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.sk { background: linear-gradient(90deg, #F5EFEA 25%, #FFF7ED 50%, #F5EFEA 75%); background-size: 200% 100%; animation: shimmer 1.3s ease-in-out infinite; border-radius: 10px; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.sk-line { height: 14px; margin-bottom: 8px; }
+.sk-line.w40 { width: 40%; }
+.sk-kpi { height: 84px; border-radius: var(--r); }
+.sk-chart { height: 280px; border-radius: var(--r); }
+.sk-row { height: 44px; margin-bottom: 8px; }
+.loading {
+  position: fixed;
+  inset: 0;
+  background: rgba(250, 247, 244, 0.86);
+  backdrop-filter: blur(4px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2500;
+  color: var(--pri-d);
+  font-family: 'Mitr', sans-serif;
+}
+.loading.show { display: flex; }
+.spinner { width: 48px; height: 48px; border: 5px solid var(--pri-l); border-top-color: var(--pri); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.swal2-popup { font-family: 'Sarabun', sans-serif !important; border-radius: 20px !important; }
+.swal2-title { font-family: 'Mitr', sans-serif !important; font-weight: 500 !important; }
+.swal2-container { z-index: 3000 !important; }
+.sw-review { text-align: left; }
+.sw-review label { display: flex; gap: 8px; align-items: center; margin: 6px 0; font-size: 15px; }
+.sw-review input[type=radio] { width: auto; min-height: auto; }
+.fb-dlg-mask { position: fixed; inset: 0; background: rgba(28, 25, 23, 0.5); display: flex; align-items: center; justify-content: center; z-index: 3500; padding: 16px; }
+.fb-dlg { background: #fff; border-radius: 20px; max-width: 420px; width: 100%; padding: 24px 22px; box-shadow: var(--sh-lg); text-align: center; }
+.fb-dlg-btns { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+.fb-val-err { color: var(--err); font-size: 13px; margin-top: 8px; min-height: 18px; }
+.fb-toast { position: fixed; top: 16px; right: 16px; background: #1C1917; color: #fff; padding: 11px 18px; border-radius: 14px; font-family: 'Mitr', sans-serif; font-size: 14px; z-index: 3600; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mini-kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 992px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: none; }
+  .overlay.show { display: block; }
+  .main { margin-left: 0; width: 100%; }
+  .chart-grid, .list-grid { grid-template-columns: 1fr; }
+  .u-info { display: none; }
+}
+@media (max-width: 640px) {
+  .content { padding: 14px 12px 32px; }
+  .topbar { padding: 11px 14px; gap: 10px; }
+  .tb-title h1 { font-size: 16.5px; }
+  .tb-title small { font-size: 11.5px; }
+  .card { padding: 14px; border-radius: 14px; margin-bottom: 14px; }
+  .form-grid, .info-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 12px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .kpi-ic { width: 40px; height: 40px; font-size: 18px; border-radius: 11px; }
+  .kpi b { font-size: 16.5px; }
+  .filters { flex-direction: column; align-items: stretch; }
+  .filters .f { min-width: 0; width: 100%; }
+  .dt-top { flex-direction: column; align-items: stretch; }
+  .search { max-width: 100%; min-width: 0; width: 100%; }
+  .dt-right { justify-content: space-between; width: 100%; }
+  .mini-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .paper { padding: 16px 12px; font-size: 13pt; }
+  .rp-p { font-size: 13pt; }
+  .paper .imgs { grid-template-columns: 1fr; }
+  .login-card { padding: 30px 22px 24px; }
+}
+@media print {
+  body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .app-foot, .sidebar, .topbar { display: none !important; }
+  #printArea, #printArea * { visibility: visible; }
+  #printArea { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; }
+  #printArea .paper { border: 0; box-shadow: none; max-width: none; width: 100%; padding: 0; margin: 0; }
+  @page { size: A4 portrait; margin: 15mm; }
+}
+</style>
+</head>
+<body>
+<div id="cfg" hidden
+  data-name="ระบบติดตามงบประมาณและบริหารจัดการโครงการ"
+  data-org="สภาเด็กและเยาวชนเทศบาลตำบลคำอาฮวน"
+  data-logo="https://i.postimg.cc/2SmTtFcc/CYC-KHAM-png-%281%29.png"
+  data-api="https://script.google.com/macros/s/AKfycbx-9EwZtQjOsmhBiMuRTIfpG8eDAlcRydFX6OlCyOulzpxD4LON1fbbAst0SrXfT8q6/exec">
+</div>
+
+<section id="loginView" class="login-wrap">
+  <div class="login-card">
+    <img id="loginLogo" class="login-logo" src="https://i.postimg.cc/2SmTtFcc/CYC-KHAM-png-%281%29.png" width="108" height="108" alt="โลโก้ CYC KHAMAHUAN" referrerpolicy="no-referrer">
+    <h1 class="login-title"><span class="l1">ระบบติดตามงบประมาณ</span><span class="l2">และบริหารจัดการโครงการ</span></h1>
+    <p class="sub" id="loginOrg">สภาเด็กและเยาวชนเทศบาลตำบลคำอาฮวน</p>
+    <div id="bootErr" class="boot-err hidden"></div>
+    <form id="loginForm" onsubmit="return false;" novalidate autocomplete="on">
+      <div class="field">
+        <label for="lgUser">ชื่อผู้ใช้</label>
+        <div class="ipt-icon"><i class="bi bi-person"></i><input id="lgUser" name="username" autocomplete="username" placeholder="Username"></div>
+      </div>
+      <div class="field">
+        <label for="lgPass">รหัสผ่าน</label>
+        <div class="ipt-icon">
+          <i class="bi bi-lock"></i>
+          <input id="lgPass" name="password" type="password" autocomplete="current-password" placeholder="Password">
+          <button type="button" class="eye" id="lgEye" title="แสดง/ซ่อนรหัสผ่าน"><i class="bi bi-eye"></i></button>
+        </div>
+      </div>
+      <button class="btn btn-pri btn-block" type="submit" id="btnLogin"><i class="bi bi-box-arrow-in-right"></i> เข้าสู่ระบบ</button>
+    </form>
+    <div class="or"><span>หรือ</span></div>
+    <button class="btn btn-ghost btn-block" id="btnGuest" type="button"><i class="bi bi-eye"></i> เข้าชมแบบแขก (อ่านอย่างเดียว)</button>
+    <p class="foot">©2027 สภาเด็กและเยาวชนเทศบาลตำบลคำอาฮวน • CYC KHAMAHUAN • By SUWAT PHALASUN • สงวนลิขสิทธิ์</p>
+  </div>
+</section>
+
+<div id="appView" class="hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <img id="brandLogo" src="https://i.postimg.cc/2SmTtFcc/CYC-KHAM-png-%281%29.png" width="46" height="46" alt="โลโก้" referrerpolicy="no-referrer">
+      <div><b>CYC KHAMAHUAN</b><small>ระบบติดตามงบประมาณโครงการ</small></div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="ibtn" id="btnMenu" title="พับ/ขยายเมนู"><i class="bi bi-list"></i></button>
+      <div class="tb-title"><h1 id="pageTitle">แดชบอร์ด</h1><small id="pageSub">ภาพรวมโครงการและงบประมาณ</small></div>
+      <div class="tb-user">
+        <div class="avatar" id="uAvatar" title="ข้อมูลผู้ใช้งาน"></div>
+        <div class="u-info" id="uInfo" title="ข้อมูลผู้ใช้งาน"><b id="uName">-</b><small id="uRole">-</small></div>
+        <button type="button" class="ibtn i-err" id="btnLogout" title="ออกจากระบบ"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
+    </header>
+    <main id="content" class="content"></main>
+    <footer class="app-foot">©2027 สภาเด็กและเยาวชนเทศบาลตำบลคำอาฮวน • CYC KHAMAHUAN • By SUWAT PHALASUN • สงวนลิขสิทธิ์</footer>
+  </div>
+</div>
+
+<div id="modal" class="modal"><div id="modalBox" class="modal-box"></div></div>
+<div id="topProgress" class="top-progress"></div>
+<div id="loading" class="loading"><div class="spinner"></div><p id="loadingText" style="margin:12px 0 0">กำลังโหลดข้อมูล...</p></div>
+
+<script>
+(function () {
+'use strict';
+
+const OFFICIAL_LOGO_URL = 'https://i.postimg.cc/2SmTtFcc/CYC-KHAM-png-%281%29.png';
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbx-9EwZtQjOsmhBiMuRTIfpG8eDAlcRydFX6OlCyOulzpxD4LON1fbbAst0SrXfT8q6/exec';
+const cfgEl = document.getElementById('cfg');
+const CFG = {
+  name: cfgEl.dataset.name || 'ระบบติดตามงบประมาณและบริหารจัดการโครงการ',
+  org: cfgEl.dataset.org || 'สภาเด็กและเยาวชนเทศบาลตำบลคำอาฮวน',
+  logo: OFFICIAL_LOGO_URL,
+  apiUrl: (function () {
+    try { return localStorage.getItem('cyc_api_url') || cfgEl.dataset.api || DEFAULT_API_URL; }
+    catch (e) { return cfgEl.dataset.api || DEFAULT_API_URL; }
+  })()
+};
+
+function cssEsc(s) {
+  if (window.CSS && typeof window.CSS.escape === 'function') return window.CSS.escape(s);
+  return String(s).replace(/([^\w-])/g, '\\$1');
+}
+
+const _scriptPromises = {};
+function loadScriptOnce(url) {
+  if (_scriptPromises[url]) return _scriptPromises[url];
+  _scriptPromises[url] = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = url;
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => { delete _scriptPromises[url]; reject(new Error('โหลดไลบรารีไม่สำเร็จ')); };
+    document.head.appendChild(s);
+  });
+  return _scriptPromises[url];
+}
+async function ensureChartJs() {
+  if (window.Chart) return window.Chart;
+  await loadScriptOnce('https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js');
+  if (window.Chart) { Chart.defaults.font.family = 'Sarabun'; Chart.defaults.color = '#57534E'; }
+  return window.Chart;
+}
+async function ensureHtml2Pdf() {
+  if (window.html2pdf) return window.html2pdf;
+  await loadScriptOnce('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js');
+  return window.html2pdf;
+}
+
+const _fallbackSwal = (function () {
+  let activeValMsg = null;
+  function closeExisting() { const old = document.getElementById('fbSwalMask'); if (old) old.remove(); activeValMsg = null; }
+  return {
+    _isFallback: true,
+    showLoading() {},
+    close: closeExisting,
+    showValidationMessage(msg) { if (activeValMsg) activeValMsg.textContent = msg || ''; },
+    fire(o) {
+      o = typeof o === 'string' ? { title: o } : (o || {});
+      if (o.toast) {
+        const t = document.createElement('div');
+        t.className = 'fb-toast';
+        t.textContent = o.title || o.text || '';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), o.timer || 2300);
+        return Promise.resolve({ isConfirmed: true });
+      }
+      closeExisting();
+      return new Promise(resolve => {
+        const mask = document.createElement('div');
+        mask.id = 'fbSwalMask';
+        mask.className = 'fb-dlg-mask';
+        const box = document.createElement('div');
+        box.className = 'fb-dlg';
+        const titleHtml = o.title ? '<h3>' + String(o.title).replace(/</g, '&lt;') + '</h3>' : '';
+        const bodyHtml = o.html ? '<div>' + o.html + '</div>' : (o.text ? '<p>' + String(o.text).replace(/</g, '&lt;') + '</p>' : '');
+        box.innerHTML = titleHtml + bodyHtml + '<div class="fb-val-err" id="fbValErr"></div><div class="fb-dlg-btns">' +
+          (o.showCancelButton ? '<button type="button" class="btn btn-ghost" id="fbCancel">' + (o.cancelButtonText || 'ยกเลิก') + '</button>' : '') +
+          '<button type="button" class="btn btn-pri" id="fbOk">' + (o.confirmButtonText || 'ตกลง') + '</button></div>';
+        mask.appendChild(box);
+        document.body.appendChild(mask);
+        activeValMsg = box.querySelector('#fbValErr');
+        const finish = res => { closeExisting(); resolve(res); };
+        const cancelBtn = box.querySelector('#fbCancel');
+        if (cancelBtn) cancelBtn.onclick = () => finish({ isConfirmed: false });
+        box.querySelector('#fbOk').onclick = () => {
+          if (typeof o.preConfirm === 'function') {
+            const val = o.preConfirm();
+            if (val === false) return;
+            return finish({ isConfirmed: true, value: val });
+          }
+          finish({ isConfirmed: true, value: true });
+        };
+      });
+    }
+  };
+})();
+function getSwal() {
+  if (window.Swal && !window.Swal._isFallback && typeof window.Swal.fire === 'function') {
+    return window.Swal.mixin({ confirmButtonColor: '#F97316', cancelButtonColor: '#78716C' });
+  }
+  return _fallbackSwal;
+}
+const SW = {
+  fire: o => getSwal().fire(o),
+  showValidationMessage: m => getSwal().showValidationMessage(m),
+  close: () => getSwal().close()
+};
+
+const S = { token: null, user: null, boot: null, page: null, charts: [], loginAt: '', restoring: false };
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const store = {
+  get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} },
+  del: k => { try { sessionStorage.removeItem(k); } catch (e) {} }
+};
+
+const STATUS_TH = { 'Draft': 'ร่าง', 'Pending Approval': 'รออนุมัติ', 'Approved': 'อนุมัติแล้ว', 'Rejected': 'ไม่อนุมัติ', 'Revision Required': 'ส่งกลับแก้ไข' };
+const STATUS_CLS = { 'Draft': 'b-gray', 'Pending Approval': 'b-warn', 'Approved': 'b-ok', 'Rejected': 'b-err', 'Revision Required': 'b-pri' };
+const RUN_CLS = { 'กำลังดำเนินการ': 'b-info', 'เสร็จสิ้น': 'b-ok', 'ล่าช้า': 'b-err', 'ยังไม่เริ่ม': 'b-gray' };
+const REF_TH = { Project: 'เอกสารโครงการ', Expense: 'หลักฐานเบิกจ่าย', Progress: 'ความก้าวหน้า', Activity: 'กิจกรรม' };
+const TH_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const PALETTE = ['#F97316', '#FB923C', '#FDBA74', '#EA580C', '#F59E0B', '#FCD34D', '#34D399', '#60A5FA', '#A78BFA', '#F472B6', '#94A3B8', '#C2410C'];
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function nl(s) { return esc(s === '' || s == null ? '-' : s).replace(/\r?\n/g, '<br>'); }
+function num(v) { const n = Number(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; }
+function money(n) { return num(n).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function thDate(s) { if (!s) return '-'; const p = String(s).slice(0, 10).split('-'); if (p.length < 3) return esc(s); return (+p[2]) + ' ' + TH_M[+p[1] - 1] + ' ' + (+p[0] + 543); }
+function thDateTime(s) { if (!s) return '-'; return thDate(s) + (String(s).length > 10 ? ' ' + String(s).slice(11, 16) + ' น.' : ''); }
+function todayStr() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function nowTH() { const d = new Date(); return d.getDate() + ' ' + TH_M[d.getMonth()] + ' ' + (d.getFullYear() + 543) + ' เวลา ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' น.'; }
+function has(p) { return !!(S.user && S.user.perms && S.user.perms.indexOf(p) >= 0); }
+function opt(list, sel, placeholder) {
+  let h = placeholder !== undefined ? '<option value="">' + esc(placeholder) + '</option>' : '';
+  (list || []).forEach(o => {
+    const v = typeof o === 'object' ? o.value : o, l = typeof o === 'object' ? o.label : o;
+    h += '<option value="' + esc(v) + '" ' + (String(v) === String(sel == null ? '' : sel) ? 'selected' : '') + '>' + esc(l) + '</option>';
+  });
+  return h;
+}
+const deptOpts = () => (S.boot.departments || []).map(d => ({ value: d.departmentId, label: d['ชื่อฝ่ายงาน'] }));
+const projOpts = list => list.map(p => ({ value: p.projectId, label: p['รหัสโครงการ'] + ' ' + p['ชื่อโครงการ'] }));
+const statusOpts = () => (S.boot.statuses || []).map(s => ({ value: s, label: STATUS_TH[s] }));
+const allStatusOpts = () => statusOpts().concat((S.boot.runStatuses || []).map(s => ({ value: s, label: '▸ ' + s })));
+const peopleNames = () => (S.boot.people || []).map(p => p.name);
+const peopleSelectOpts = () => (S.boot.people || []).map(p => ({ value: p.name, label: p.name + (p.position ? ' (' + p.position + ')' : '') }));
+const DEFAULT_POSITIONS = ['ประธานสภาเด็กและเยาวชน', 'รองประธานสภาเด็กและเยาวชน', 'เลขานุการ', 'ผู้ช่วยเลขานุการ', 'เหรัญญิก', 'ประชาสัมพันธ์', 'กรรมการ', 'เจ้าหน้าที่'];
+function positionSelectOpts() {
+  const fromUsers = (S.boot.people || []).map(p => String(p.position || '').trim()).filter(Boolean);
+  return Array.from(new Set(DEFAULT_POSITIONS.concat(fromUsers)));
+}
+function personName(u) { const p = (S.boot.people || []).find(x => x.username === u); return p ? p.name : (u || '-'); }
+function deptName(id) { const d = (S.boot.departments || []).find(x => x.departmentId === id); return d ? d['ชื่อฝ่ายงาน'] : '-'; }
+function badge(st) { return '<span class="badge ' + (STATUS_CLS[st] || 'b-gray') + '">' + esc(STATUS_TH[st] || st || '-') + '</span>'; }
+function runBadge(r) { return r ? '<span class="badge ' + (RUN_CLS[r] || 'b-gray') + '">' + esc(r) + '</span>' : ''; }
+function pbar(v) { v = Math.max(0, Math.min(100, num(v))); return '<div class="pcell"><div class="pbar" style="flex:1"><span style="width:' + v + '%"></span></div><small>' + v.toFixed(0) + '%</small></div>'; }
+function iconBtn(act, id, icon, title, cls) { return '<button type="button" class="ibtn ' + (cls || '') + '" data-act="' + act + '" data-id="' + esc(id) + '" title="' + esc(title) + '"><i class="bi ' + icon + '"></i></button>'; }
+function links(str, label) { const arr = String(str || '').split(/\r?\n/).filter(Boolean); return arr.length ? arr.map((u, i) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + label + ' ' + (i + 1) + '</a>').join(' · ') : '-'; }
+function fsize(b) { b = num(b); return b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : (b / 1024).toFixed(1) + ' KB'; }
+function fileIcon(m) { m = String(m || ''); return m.indexOf('image') === 0 ? 'bi-file-earmark-image' : m.indexOf('pdf') >= 0 ? 'bi-file-earmark-pdf' : 'bi-file-earmark'; }
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+function content() { return $('#content'); }
+
+function skeletonHtml(type) {
+  if (type === 'dashboard') {
+    return '<div class="kpi-grid">' + Array(8).fill('<div class="sk sk-kpi"></div>').join('') + '</div><div class="chart-grid"><div class="card"><div class="sk sk-line w40"></div><div class="sk sk-chart"></div></div><div class="card"><div class="sk sk-line w40"></div><div class="sk sk-chart"></div></div></div>';
+  }
+  return '<div class="card"><div class="sk sk-line w40" style="height:20px;margin-bottom:16px"></div>' + Array(6).fill('<div class="sk sk-row"></div>').join('') + '</div>';
+}
+
+let loadCount = 0, navCount = 0, bgSyncCount = 0;
+function showTopProgress(on) {
+  bgSyncCount = Math.max(0, bgSyncCount + (on ? 1 : -1));
+  const el = $('#topProgress'); if (el) el.classList.toggle('show', bgSyncCount > 0);
+}
+function showLoading(on, text) {
+  loadCount = Math.max(0, loadCount + (on ? 1 : -1));
+  if (on && text) $('#loadingText').textContent = text;
+  $('#loading').classList.toggle('show', loadCount > 0);
+}
+
+const CACHE = {
+  mem: new Map(), inflight: new Map(),
+  ttl: { bootstrap: 300000, listDepartments: 300000, getSettings: 300000, dashboard: 90000, listProjects: 90000, getProject: 60000, listActivities: 90000, listExpenses: 90000, listProgress: 90000, listFiles: 90000, listBanks: 180000, listUsers: 180000, listLogs: 60000 },
+  invalidateMap: {
+    saveProject: ['dashboard', 'listProjects', 'getProject'],
+    projectAction: ['dashboard', 'listProjects', 'getProject'],
+    deleteProject: ['dashboard', 'listProjects', 'getProject', 'listActivities', 'listExpenses', 'listProgress', 'listFiles'],
+    saveActivity: ['dashboard', 'listActivities', 'getProject', 'listProjects'],
+    deleteActivity: ['dashboard', 'listActivities', 'getProject', 'listProjects'],
+    saveExpense: ['dashboard', 'listExpenses', 'getProject', 'listProjects'],
+    expenseAction: ['dashboard', 'listExpenses', 'getProject', 'listProjects'],
+    deleteExpense: ['dashboard', 'listExpenses', 'getProject', 'listProjects'],
+    saveProgress: ['dashboard', 'listProgress', 'getProject', 'listProjects'],
+    deleteProgress: ['dashboard', 'listProgress', 'getProject', 'listProjects'],
+    uploadFile: ['listFiles', 'getProject', 'listExpenses', 'listProgress'],
+    deleteFile: ['listFiles', 'getProject', 'listExpenses', 'listProgress'],
+    saveBank: ['listBanks'], deleteBank: ['listBanks'],
+    saveUser: ['listUsers', 'bootstrap'], deleteUser: ['listUsers', 'bootstrap'],
+    saveDepartment: ['listDepartments', 'bootstrap', 'dashboard'], deleteDepartment: ['listDepartments', 'bootstrap', 'dashboard'],
+    saveSettings: ['getSettings', 'bootstrap'], addComment: ['getProject'], updateProfileAvatar: ['bootstrap']
+  },
+  key(action, payload) {
+    const p = payload || {};
+    const sorted = Object.keys(p).sort().reduce((acc, k) => { acc[k] = p[k]; return acc; }, {});
+    return (S.token || 'anon') + ':' + action + ':' + JSON.stringify(sorted);
+  },
+  get(k) {
+    if (this.mem.has(k)) return this.mem.get(k);
+    try {
+      const raw = sessionStorage.getItem('cyc_c_' + k);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        this.mem.set(k, parsed);
+        return parsed;
+      }
+    } catch (e) {}
+    return null;
+  },
+  set(k, data) {
+    const entry = { data: data, ts: Date.now() };
+    this.mem.set(k, entry);
+    try { sessionStorage.setItem('cyc_c_' + k, JSON.stringify(entry)); } catch (e) {}
+  },
+  invalidate(actions) {
+    const list = Array.isArray(actions) ? actions : [actions];
+    for (const k of Array.from(this.mem.keys())) {
+      if (list.some(a => k.indexOf(':' + a + ':') >= 0)) this.mem.delete(k);
+    }
+    try {
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const sk = sessionStorage.key(i);
+        if (sk && sk.indexOf('cyc_c_') === 0 && list.some(a => sk.indexOf(':' + a + ':') >= 0)) {
+          sessionStorage.removeItem(sk);
+        }
+      }
+    } catch (e) {}
+  },
+  clearAll() {
+    this.mem.clear();
+    this.inflight.clear();
+    try {
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const sk = sessionStorage.key(i);
+        if (sk && sk.indexOf('cyc_c_') === 0) sessionStorage.removeItem(sk);
+      }
+    } catch (e) {}
+  }
+};
+
+/* API & Core Helpers */
+async function rawCall(action, payload, silent) {
+  const url = CFG.apiUrl;
+  const body = JSON.stringify({ action: action, token: S.token || '', payload: payload || {} });
+  if (!silent) showTopProgress(true);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body
+    });
+    const text = await res.text();
+    let json;
+    try { json = JSON.parse(text); } catch (e) { throw new Error('ไม่สามารถอ่านข้อมูลตอบกลับจากเซิร์ฟเวอร์ได้'); }
+    if (!json || json.ok === false) {
+      const msg = (json && json.error) || 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์';
+      if (/session|token|expired|unauthorized/i.test(msg)) { resetApp(); }
+      throw new Error(msg);
+    }
+    return json.data;
+  } finally {
+    if (!silent) showTopProgress(false);
+  }
+}
+
+async function runCached(action, payload, opts) {
+  opts = opts || {};
+  const k = CACHE.key(action, payload);
+  const ttl = CACHE.ttl[action] || 60000;
+  const hit = CACHE.get(k);
+  if (hit && (Date.now() - hit.ts < ttl)) {
+    return hit.data;
+  }
+  if (CACHE.inflight.has(k)) return CACHE.inflight.get(k);
+  const p = rawCall(action, payload, opts.silent)
+    .then(data => { CACHE.set(k, data); return data; })
+    .finally(() => CACHE.inflight.delete(k));
+  CACHE.inflight.set(k, p);
+  if (hit) {
+    p.catch(() => {});
+    return hit.data;
+  }
+  return p;
+}
+
+async function run(action, payload, opts) {
+  opts = opts || {};
+  if (CACHE.ttl[action]) return runCached(action, payload, opts);
+  const data = await rawCall(action, payload, opts.silent);
+  const inv = CACHE.invalidateMap[action];
+  if (inv) CACHE.invalidate(inv);
+  return data;
+}
+
+function toast(msg, icon) {
+  SW.fire({ toast: true, position: 'top-end', icon: icon || 'success', title: msg, showConfirmButton: false, timer: 2400 });
+}
+function fail(e) {
+  const msg = (e && e.message) ? e.message : String(e || 'เกิดข้อผิดพลาด');
+  SW.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: msg });
+}
+async function confirmBox(title, text, icon, confirmText) {
+  const r = await SW.fire({
+    title: title || 'ยืนยันการทำรายการ?',
+    text: text || '',
+    icon: icon || 'warning',
+    showCancelButton: true,
+    confirmButtonText: confirmText || 'ยืนยัน',
+    cancelButtonText: 'ยกเลิก'
+  });
+  return !!r.isConfirmed;
+}
+async function reviewDialog(title, sub) {
+  const r = await SW.fire({
+    title: title || 'พิจารณาอนุมัติ',
+    html: '<div class="sw-review">' + (sub ? '<p style="margin:0 0 10px;color:var(--tx2)">' + esc(sub) + '</p>' : '') +
+      '<label><input type="radio" name="swAct" value="approve" checked> อนุมัติ</label>' +
+      '<label><input type="radio" name="swAct" value="revision"> ส่งกลับแก้ไข</label>' +
+      '<label><input type="radio" name="swAct" value="reject"> ไม่อนุมัติ</label>' +
+      '<textarea id="swNote" placeholder="หมายเหตุ (ถ้ามี)" style="margin-top:8px;min-height:70px"></textarea></div>',
+    showCancelButton: true,
+    confirmButtonText: 'บันทึกผล',
+    cancelButtonText: 'ยกเลิก',
+    preConfirm: () => {
+      const act = (document.querySelector('input[name="swAct"]:checked') || {}).value || 'approve';
+      const note = (document.getElementById('swNote') || {}).value || '';
+      return { action: act, note: note };
+    }
+  });
+  return r.isConfirmed ? r.value : null;
+}
+
+function destroyCharts() {
+  (S.charts || []).forEach(c => { try { c.destroy(); } catch (e) {} });
+  S.charts = [];
+}
+
+/* Modal & Dynamic Form */
+let _activeModalCleanup = null;
+function closeModal() {
+  if (typeof _activeModalCleanup === 'function') { try { _activeModalCleanup(); } catch (e) {} _activeModalCleanup = null; }
+  $('#modal').classList.remove('show');
+  $('#modalBox').classList.remove('wide');
+  $('#modalBox').innerHTML = '';
+}
+function openModal(title, bodyHtml, footHtml, wide) {
+  closeModal();
+  const box = $('#modalBox');
+  box.classList.toggle('wide', !!wide);
+  box.innerHTML =
+    '<div class="modal-head"><h3>' + esc(title || '') + '</h3><button type="button" class="ibtn" id="mCloseX" title="ปิด"><i class="bi bi-x-lg"></i></button></div>' +
+    '<div class="modal-body">' + (bodyHtml || '') + '</div>' +
+    (footHtml ? '<div class="modal-foot">' + footHtml + '</div>' : '');
+  $('#mCloseX').onclick = closeModal;
+  $('#modal').classList.add('show');
+}
+
+function openForm(opts) {
+  opts = opts || {};
+  const fields = opts.fields || [];
+  let html = '<form id="dynForm" onsubmit="return false;" novalidate><div class="form-grid">';
+  fields.forEach(f => {
+    const cls = f.full ? 'field full' : 'field';
+    const req = f.required ? '<span class="req">*</span>' : '';
+    const val = f.value == null ? '' : f.value;
+    html += '<div class="' + cls + '"><label>' + esc(f.label || f.name) + ' ' + req + '</label>';
+    if (f.type === 'select') {
+      html += '<select name="' + esc(f.name) + '">' + opt(f.options || [], val, f.noPh ? undefined : (f.placeholder || '-- เลือก --')) + '</select>';
+    } else if (f.type === 'textarea') {
+      html += '<textarea name="' + esc(f.name) + '" placeholder="' + esc(f.ph || '') + '">' + esc(val) + '</textarea>';
+    } else if (f.type === 'evidence') {
+      html += '<div class="ev-box" data-ev-name="' + esc(f.name) + '">' +
+        '<div class="ev-actions">' +
+        '<button type="button" class="btn btn-pri btn-sm ev-cam-btn"><i class="bi bi-camera"></i> ถ่ายภาพสด</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm ev-pick-btn"><i class="bi bi-paperclip"></i> เลือกรูป/ไฟล์</button>' +
+        '<input type="file" class="ev-file-ipt hidden" multiple accept="image/*,application/pdf">' +
+        '</div>' +
+        '<div class="ev-cam-wrap hidden"><video autoplay playsinline muted></video><div class="ev-cam-bar">' +
+        '<button type="button" class="btn btn-pri btn-sm ev-snap-btn"><i class="bi bi-circle-fill"></i> ถ่ายภาพ</button>' +
+        '<button type="button" class="btn btn-err btn-sm ev-cam-stop">ปิดกล้อง</button>' +
+        '</div></div>' +
+        '<div class="ev-grid"></div></div>';
+    } else {
+      html += '<input type="' + esc(f.type || 'text') + '" name="' + esc(f.name) + '" value="' + esc(val) + '" placeholder="' + esc(f.ph || '') + '"' +
+        (f.min != null ? ' min="' + f.min + '"' : '') + (f.max != null ? ' max="' + f.max + '"' : '') + (f.step ? ' step="' + f.step + '"' : '') + '>';
+    }
+    if (f.hint) html += '<small class="hint">' + esc(f.hint) + '</small>';
+    html += '</div>';
+  });
+  html += '</div></form>';
+  const foot = '<button type="button" class="btn btn-ghost" id="mCancel">ยกเลิก</button><button type="button" class="btn btn-pri" id="mSubmit"><i class="bi bi-check-lg"></i> ' + esc(opts.submitText || 'บันทึก') + '</button>';
+  openModal(opts.title || 'ฟอร์ม', html, foot, opts.wide);
+  $('#mCancel').onclick = closeModal;
+
+  const evFiles = {};
+  const evUrls = [];
+  const streams = [];
+  function stopStreams() { streams.forEach(s => { try { s.getTracks().forEach(t => t.stop()); } catch (e) {} }); streams.length = 0; }
+  function cleanupUrls() { evUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); evUrls.length = 0; }
+  _activeModalCleanup = () => { stopStreams(); cleanupUrls(); };
+
+  $$('[data-ev-name]', $('#modalBox')).forEach(box => {
+    const name = box.dataset.evName;
+    evFiles[name] = [];
+    const ipt = $('.ev-file-ipt', box);
+    const grid = $('.ev-grid', box);
+    const camWrap = $('.ev-cam-wrap', box);
+    const video = $('video', camWrap);
+
+    function renderGrid() {
+      cleanupUrls();
+      grid.innerHTML = evFiles[name].map((file, i) => {
+        const isImg = String(file.type || '').indexOf('image') === 0;
+        let thumb = '<div class="ev-file-ic"><i class="bi ' + fileIcon(file.type) + '"></i></div>';
+        if (isImg) { const u = URL.createObjectURL(file); evUrls.push(u); thumb = '<img src="' + u + '" alt="">'; }
+        return '<div class="ev-item">' + thumb + '<div class="ev-name">' + esc(file.name) + '</div><button type="button" class="ev-del" data-i="' + i + '" title="ลบ"><i class="bi bi-x"></i></button></div>';
+      }).join('');
+      $$('.ev-del', grid).forEach(b => b.onclick = () => { evFiles[name].splice(+b.dataset.i, 1); renderGrid(); });
+    }
+    $('.ev-pick-btn', box).onclick = () => ipt.click();
+    ipt.onchange = () => { Array.from(ipt.files || []).forEach(f => evFiles[name].push(f)); ipt.value = ''; renderGrid(); };
+    $('.ev-cam-btn', box).onclick = async () => {
+      try {
+        const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        streams.push(st); video.srcObject = st; camWrap.classList.remove('hidden');
+      } catch (e) { toast('ไม่สามารถเปิดกล้องได้', 'error'); }
+    };
+    $('.ev-cam-stop', box).onclick = () => { stopStreams(); camWrap.classList.add('hidden'); };
+    $('.ev-snap-btn', box).onclick = () => {
+      if (!video.videoWidth) return;
+      const cv = document.createElement('canvas');
+      cv.width = video.videoWidth; cv.height = video.videoHeight;
+      cv.getContext('2d').drawImage(video, 0, 0);
+      cv.toBlob(blob => {
+        if (!blob) return;
+        const file = new File([blob], 'photo_' + Date.now() + '.jpg', { type: 'image/jpeg' });
+        evFiles[name].push(file); renderGrid(); toast('เพิ่มภาพถ่ายแล้ว');
+      }, 'image/jpeg', 0.88);
+    };
+  });
+
+  $('#mSubmit').onclick = async () => {
+    const form = $('#dynForm');
+    const vals = {};
+    for (const f of fields) {
+      if (f.type === 'evidence') {
+        vals[f.name] = evFiles[f.name] || [];
+        if (f.required && !vals[f.name].length) return toast('กรุณาแนบ' + (f.label || 'ไฟล์'), 'warning');
+      } else {
+        const el = form.querySelector('[name="' + cssEsc(f.name) + '"]');
+        vals[f.name] = el ? el.value.trim() : '';
+        if (f.required && !vals[f.name]) { if (el) el.focus(); return toast('กรุณากรอก' + (f.label || f.name), 'warning'); }
+      }
+    }
+    const btn = $('#mSubmit');
+    btn.disabled = true;
+    try {
+      await opts.onSubmit(vals);
+      closeModal();
+    } catch (e) { fail(e); } finally { btn.disabled = false; }
+  };
+}
+
+function validateFiles(files) {
+  (files || []).forEach(f => { if (f.size > 15 * 1024 * 1024) throw new Error('ไฟล์ ' + f.name + ' มีขนาดเกิน 15 MB'); });
+}
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result || '').split(',')[1] || '');
+    r.onerror = () => reject(new Error('อ่านไฟล์ไม่สำเร็จ'));
+    r.readAsDataURL(file);
+  });
+}
+async function uploadFiles(files, meta) {
+  let count = 0;
+  for (const f of (files || [])) {
+    const b64 = await fileToBase64(f);
+    await run('uploadFile', Object.assign({}, meta, { name: f.name, mimeType: f.type || 'application/octet-stream', size: f.size, data: b64 }));
+    count++;
+  }
+  return count;
+}
+
+/* DataTable */
+function dataTable(el, cfg) {
+  let rows = (cfg.rows || []).slice();
+  let q = '', sortKey = null, sortDir = 1, page = 1, pageSize = cfg.pageSize || 10;
+  const cols = cfg.columns || [];
+  function filtered() {
+    const kw = q.trim().toLowerCase();
+    let out = kw ? rows.filter(r => cols.some(c => !c.noSearch && c.key && String(r[c.key] == null ? '' : r[c.key]).toLowerCase().indexOf(kw) >= 0)) : rows.slice();
+    if (sortKey) {
+      out.sort((a, b) => {
+        const av = a[sortKey], bv = b[sortKey];
+        if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * sortDir;
+        return String(av == null ? '' : av).localeCompare(String(bv == null ? '' : bv), 'th') * sortDir;
+      });
+    }
+    return out;
+  }
+  function render() {
+    const list = filtered();
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (page > totalPages) page = totalPages;
+    const start = (page - 1) * pageSize;
+    const slice = list.slice(start, start + pageSize);
+    el.innerHTML =
+      '<div class="dt-top"><div class="search"><i class="bi bi-search"></i><input class="dt-q" placeholder="ค้นหาในตาราง..." value="' + esc(q) + '"></div>' +
+      '<div class="dt-right"><select class="dt-ps">' + [10, 25, 50, 100].map(n => '<option value="' + n + '"' + (n === pageSize ? ' selected' : '') + '>' + n + ' แถว</option>').join('') + '</select></div></div>' +
+      '<div class="table-wrap"><table class="tbl"><thead><tr>' +
+      cols.map(c => '<th class="' + (c.cls || '') + (!c.noSort && c.key ? ' sortable' : '') + '" data-k="' + esc(c.key || '') + '">' + esc(c.label || '') + (sortKey === c.key ? (sortDir > 0 ? ' ▲' : ' ▼') : '') + '</th>').join('') +
+      '</tr></thead><tbody>' +
+      (slice.length ? slice.map(r => '<tr>' + cols.map(c => '<td class="' + (c.cls || '') + '">' + (c.render ? c.render(r) : esc(r[c.key] == null ? '-' : r[c.key])) + '</td>').join('') + '</tr>').join('') :
+        '<tr><td colspan="' + cols.length + '" class="empty">' + esc(cfg.empty || 'ไม่พบข้อมูล') + '</td></tr>') +
+      '</tbody></table></div>' +
+      '<div class="dt-foot"><span>แสดง ' + (list.length ? start + 1 : 0) + '-' + Math.min(start + pageSize, list.length) + ' จาก ' + list.length + ' รายการ</span>' +
+      '<div class="pager"><button type="button" data-p="prev"' + (page <= 1 ? ' disabled' : '') + '><i class="bi bi-chevron-left"></i></button>' +
+      '<button type="button" class="on">' + page + '/' + totalPages + '</button>' +
+      '<button type="button" data-p="next"' + (page >= totalPages ? ' disabled' : '') + '><i class="bi bi-chevron-right"></i></button></div></div>';
+
+    $('.dt-q', el).oninput = debounce(ev => { q = ev.target.value; page = 1; render(); }, 180);
+    $('.dt-ps', el).onchange = ev => { pageSize = +ev.target.value; page = 1; render(); };
+    $$('th.sortable', el).forEach(th => th.onclick = () => {
+      const k = th.dataset.k;
+      if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = 1; }
+      render();
+    });
+    $$('[data-p]', el).forEach(b => b.onclick = () => {
+      if (b.dataset.p === 'prev' && page > 1) page--;
+      if (b.dataset.p === 'next' && page < totalPages) page++;
+      render();
+    });
+    $$('[data-act]', el).forEach(b => b.onclick = () => {
+      const id = b.dataset.id;
+      const row = rows.find(x => String(x[cfg.idKey || 'id']) === String(id));
+      if (row && cfg.onAction) cfg.onAction(b.dataset.act, row);
+    });
+  }
+  render();
+  return { setRows(nr) { rows = (nr || []).slice(); page = 1; render(); } };
+}
+
+/* Profile & Navigation */
+function renderAvatar(el, user) {
+  if (!el) return;
+  if (user && user.avatar) { el.innerHTML = '<img src="' + esc(user.avatar) + '" alt="avatar">'; }
+  else { el.textContent = ((user && user.name) || 'U').trim().charAt(0).toUpperCase(); }
+}
+
+function showProfile() {
+  const u = S.user || {};
+  const isGuest = u.role === 'guest';
+  const av = u.avatar ? '<img src="' + esc(u.avatar) + '" alt="">' : esc((u.name || 'U').trim().charAt(0).toUpperCase());
+  const html = '<div class="profile-box"><div class="wu">' +
+    '<div class="wu-av">' + av + '</div>' +
+    '<h3 style="font-size:18px;margin-top:4px">' + esc(u.name || '-') + '</h3>' +
+    '<span class="badge b-pri">' + esc(u.roleLabel || u.role || '-') + '</span>' +
+    (!isGuest ? '<div class="acts" style="justify-content:center;margin-top:8px">' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="pfAvatarBtn"><i class="bi bi-camera"></i> แก้ไขรูปโปรไฟล์</button>' +
+      '<button type="button" class="btn btn-pri btn-sm" id="pfPassBtn"><i class="bi bi-key"></i> เปลี่ยนรหัสผ่าน</button>' +
+      '</div>' : '') +
+    '<table>' +
+    '<tr><td>ชื่อผู้ใช้</td><td>' + esc(u.username || '-') + '</td></tr>' +
+    '<tr><td>ตำแหน่ง</td><td>' + esc(u.position || '-') + '</td></tr>' +
+    '<tr><td>ฝ่ายงาน</td><td>' + esc(deptName(u.departmentId)) + '</td></tr>' +
+    '<tr><td>เข้าสู่ระบบเมื่อ</td><td>' + esc(S.loginAt || '-') + '</td></tr>' +
+    '</table></div></div>';
+  openModal('ข้อมูลผู้ใช้งาน', html, '', false);
+
+  if ($('#pfAvatarBtn')) {
+    $('#pfAvatarBtn').onclick = () => openForm({
+      title: 'แก้ไขรูปโปรไฟล์',
+      submitText: 'บันทึกรูปโปรไฟล์',
+      fields: [{ name: 'files', label: 'เลือกรูปหรือถ่ายภาพโปรไฟล์', type: 'evidence', required: true, full: true }],
+      onSubmit: async vals => {
+        const f = (vals.files || [])[0];
+        if (!f) return;
+        const b64 = await fileToBase64(f);
+        const r = await run('updateProfileAvatar', { name: f.name, mimeType: f.type || 'image/jpeg', data: b64 });
+        if (r && r.avatar) { S.user.avatar = r.avatar; renderAvatar($('#uAvatar'), S.user); }
+        toast('อัปเดตรูปโปรไฟล์เรียบร้อย');
+      }
+    });
+  }
+  if ($('#pfPassBtn')) {
+    $('#pfPassBtn').onclick = () => openForm({
+      title: 'เปลี่ยนรหัสผ่าน',
+      submitText: 'บันทึกรหัสผ่านใหม่',
+      fields: [
+        { name: 'oldPassword', label: 'รหัสผ่านเดิม', type: 'password', required: true, full: true },
+        { name: 'newPassword', label: 'รหัสผ่านใหม่', type: 'password', required: true, full: true },
+        { name: 'confirmPassword', label: 'ยืนยันรหัสผ่านใหม่', type: 'password', required: true, full: true }
+      ],
+      onSubmit: async vals => {
+        if (vals.newPassword !== vals.confirmPassword) throw new Error('รหัสผ่านใหม่ไม่ตรงกัน');
+        await run('changePassword', { oldPassword: vals.oldPassword, newPassword: vals.newPassword });
+        toast('เปลี่ยนรหัสผ่านเรียบร้อย');
+      }
+    });
+  }
+}
+
+const PAGES = {};
+const MENU = [
+  { group: 'เมนูหลัก', items: [
+    { id: 'dashboard', label: 'แดชบอร์ด', sub: 'ภาพรวมโครงการและงบประมาณ', icon: 'bi-speedometer2' },
+    { id: 'projects', label: 'โครงการ', sub: 'จัดการและติดตามสถานะโครงการ', icon: 'bi-folder2-open' },
+    { id: 'activities', label: 'กิจกรรมโครงการ', sub: 'กิจกรรมย่อยและความสำเร็จ', icon: 'bi-list-task' },
+    { id: 'expenses', label: 'การเบิกจ่าย', sub: 'บันทึกและอนุมัติการเบิกจ่าย', icon: 'bi-receipt' },
+    { id: 'progress', label: 'ความก้าวหน้า', sub: 'รายงานความคืบหน้าโครงการ', icon: 'bi-graph-up-arrow' },
+    { id: 'files', label: 'เอกสาร/ไฟล์', sub: 'คลังเอกสารและหลักฐานโครงการ', icon: 'bi-file-earmark-text' },
+    { id: 'banks', label: 'บัญชีธนาคาร', sub: 'ข้อมูลบัญชีรับ-จ่ายงบประมาณ', icon: 'bi-bank' },
+    { id: 'reports', label: 'รายงานสรุป', sub: 'สรุปผลโครงการและงบประมาณ', icon: 'bi-printer' }
+  ]},
+  { group: 'ผู้ดูแลระบบ', admin: true, items: [
+    { id: 'users', label: 'ผู้ใช้งานระบบ', sub: 'จัดการบัญชีและสิทธิ์ผู้ใช้', icon: 'bi-people' },
+    { id: 'departments', label: 'ฝ่ายงาน', sub: 'จัดการฝ่ายงานในสภา', icon: 'bi-diagram-3' },
+    { id: 'settings', label: 'ตั้งค่าระบบ', sub: 'ค่าพื้นฐานและการสำรองข้อมูล', icon: 'bi-gear' },
+    { id: 'logs', label: 'Audit Log', sub: 'ประวัติการใช้งานระบบ', icon: 'bi-shield-check' }
+  ]}
+];
+
+function renderNav() {
+  const nav = $('#nav');
+  if (!nav) return;
+  let html = '';
+  MENU.forEach(g => {
+    if (g.admin && !has('admin.manage')) return;
+    html += '<div class="nav-g">' + esc(g.group) + '</div>';
+    g.items.forEach(it => {
+      html += '<div class="nav-i' + (S.page === it.id ? ' active' : '') + '" data-page="' + it.id + '"><i class="bi ' + it.icon + '"></i><span>' + esc(it.label) + '</span></div>';
+    });
+  });
+  nav.innerHTML = html;
+  $$('.nav-i', nav).forEach(el => el.onclick = () => {
+    navigate(el.dataset.page);
+    if (window.innerWidth <= 992) { $('#sidebar').classList.remove('open'); $('#overlay').classList.remove('show'); }
+  });
+}
+
+function applyBootUI(boot) {
+  S.boot = boot || {};
+  S.user = (boot && boot.user) || S.user;
+  $('#loginView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+  $('#uName').textContent = (S.user && S.user.name) || '-';
+  $('#uRole').textContent = (S.user && (S.user.roleLabel || S.user.position || S.user.role)) || '-';
+  renderAvatar($('#uAvatar'), S.user);
+  renderNav();
+}
+
+function resetApp() {
+  S.token = null; S.user = null; S.boot = null; S.page = null; S.loginAt = '';
+  destroyCharts();
+  store.del('cyc_token'); store.del('cyc_login_at');
+  CACHE.clearAll();
+  $('#appView').classList.add('hidden');
+  $('#loginView').classList.remove('hidden');
+}
+
+async function navigate(page, param) {
+  S.page = page;
+  renderNav();
+  const meta = MENU.flatMap(g => g.items).find(i => i.id === page) || { label: page === 'projectDetail' ? 'รายละเอียดโครงการ' : 'แดชบอร์ด', sub: '' };
+  $('#pageTitle').textContent = meta.label;
+  $('#pageSub').textContent = meta.sub || '';
+  const cur = ++navCount;
+  destroyCharts();
+  content().innerHTML = skeletonHtml(page);
+  try {
+    const fn = PAGES[page] || PAGES.dashboard;
+    await fn(param);
+  } catch (e) {
+    if (cur === navCount) { fail(e); content().innerHTML = '<div class="card empty">ไม่สามารถโหลดข้อมูลได้</div>'; }
+  }
+}
+
+$('#btnMenu').onclick = () => {
+  if (window.innerWidth <= 992) {
+    $('#sidebar').classList.toggle('open');
+    $('#overlay').classList.toggle('show');
+  } else {
+    document.body.classList.toggle('side-collapsed');
+  }
+};
+$('#lgEye').onclick = () => {
+  const ip = $('#lgPass');
+  ip.type = ip.type === 'password' ? 'text' : 'password';
+};
+async function startLogin(username, password) {
+  const btn = $('#btnLogin');
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="bi bi-arrow-repeat"></i> กำลังเข้าสู่ระบบ...';
+  try {
+    const r = await rawCall('login', { username: username, password: password }, false);
+    S.token = r.token;
+    S.loginAt = nowTH();
+    store.set('cyc_token', S.token);
+    store.set('cyc_login_at', S.loginAt);
+    const boot = await runCached('bootstrap', {}, { silent: true });
+    applyBootUI(boot);
+    navigate('dashboard');
+  } catch (e) { fail(e); } finally { btn.disabled = false; btn.innerHTML = orig; }
+}
+$('#loginForm').onsubmit = e => {
+  e.preventDefault();
+  const u = $('#lgUser').value.trim(), p = $('#lgPass').value;
+  if (!u || !p) return toast('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน', 'warning');
+  startLogin(u, p);
+};
+$('#btnGuest').onclick = () => startLogin('guest', 'guest');
+
+$('#overlay').onclick = () => { $('#sidebar').classList.remove('open'); $('#overlay').classList.remove('show'); };
+$('#uAvatar').onclick = showProfile;
+$('#uInfo').onclick = showProfile;
+$('#btnLogout').onclick = async () => {
+  if (await confirmBox('ออกจากระบบ?', 'ต้องการออกจากระบบใช่หรือไม่', 'question', 'ออกจากระบบ')) {
+    try { await rawCall('logout', {}, true); } catch (e) {}
+    resetApp();
+  }
+};
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+/* Dashboard */
+let dashFilter = { year: '', dept: '', status: '' };
+PAGES.dashboard = async function () {
+  const [projects, expenses] = await Promise.all([run('listProjects'), run('listExpenses')]);
+  const years = S.boot.fiscalYears || [];
+  function filtered() {
+    return projects.filter(p =>
+      (!dashFilter.year || String(p['ปีงบประมาณ']) === dashFilter.year) &&
+      (!dashFilter.dept || p['ฝ่ายงาน'] === dashFilter.dept) &&
+      (!dashFilter.status || p['สถานะ'] === dashFilter.status || p._runStatus === dashFilter.status)
+    );
+  }
+  function renderDash() {
+    destroyCharts();
+    const list = filtered();
+    const valid = list.filter(p => p['สถานะ'] !== 'Rejected');
+    const tb = valid.reduce((s, p) => s + num(p._budget), 0);
+    const ts = valid.reduce((s, p) => s + num(p._spent), 0);
+    const tp = valid.reduce((s, p) => s + num(p._pending), 0);
+    const tr = tb - ts;
+    const avgProg = valid.length ? valid.reduce((s, p) => s + num(p._progress), 0) / valid.length : 0;
+    const hasFilter = !!(dashFilter.year || dashFilter.dept || dashFilter.status);
+
+    const recentP = list.slice(0, 5);
+    const pIds = new Set(list.map(p => p.projectId));
+    const recentE = expenses.filter(e => !hasFilter || pIds.has(e.projectId)).slice(0, 5);
+
+    content().innerHTML =
+      '<div class="page-head"><div><h2>ภาพรวมระบบ</h2><p>' + (hasFilter ? 'กำลังแสดงข้อมูลตามตัวกรองที่เลือก' : 'แสดงข้อมูลโครงการและงบประมาณทั้งหมด') + '</p></div>' +
+      '<div class="acts">' + (hasFilter ? '<button type="button" class="btn btn-ghost btn-sm" id="dClear"><i class="bi bi-x-circle"></i> ล้างตัวกรอง</button>' : '') +
+      '<button type="button" class="btn btn-pri btn-sm" id="dFilterBtn"><i class="bi bi-funnel"></i> ค้นหา / กรองโครงการ</button></div></div>' +
+
+      '<div class="list-grid">' +
+      '<div class="card"><h3 class="card-t"><i class="bi bi-clock-history"></i> โครงการล่าสุด</h3><div class="mini-list">' +
+      (recentP.length ? recentP.map(p => '<div class="mini" data-go-p="' + esc(p.projectId) + '"><div><b>' + esc(p['ชื่อโครงการ']) + '</b><small>' + esc(p['รหัสโครงการ']) + ' · ' + money(p._budget) + ' บาท</small></div>' + badge(p['สถานะ']) + '</div>').join('') : '<div class="empty">ยังไม่มีโครงการ</div>') +
+      '</div></div>' +
+      '<div class="card"><h3 class="card-t"><i class="bi bi-receipt"></i> รายการเบิกจ่ายล่าสุด</h3><div class="mini-list">' +
+      (recentE.length ? recentE.map(e => '<div class="mini" data-go-e="' + esc(e.projectId) + '"><div><b>' + esc(e['รายละเอียด']) + '</b><small>' + thDate(e['วันที่']) + ' · ' + esc(e._projectName || '') + '</small></div><b style="color:var(--pri-d);white-space:nowrap">' + money(e['จำนวนเงิน']) + '</b></div>').join('') : '<div class="empty">ยังไม่มีรายการเบิกจ่าย</div>') +
+      '</div></div></div>' +
+
+      '<div class="kpi-grid">' +
+      '<div class="kpi k-pri"><div class="kpi-ic"><i class="bi bi-folder2"></i></div><div><small>โครงการทั้งหมด</small><b>' + list.length + '</b><span>อนุมัติแล้ว ' + list.filter(p => p['สถานะ'] === 'Approved').length + ' โครงการ</span></div></div>' +
+      '<div class="kpi k-info"><div class="kpi-ic"><i class="bi bi-wallet2"></i></div><div><small>งบประมาณรวม</small><b>' + money(tb) + '</b><span>บาท</span></div></div>' +
+      '<div class="kpi k-warn"><div class="kpi-ic"><i class="bi bi-cash-stack"></i></div><div><small>เบิกจ่ายแล้ว</small><b>' + money(ts) + '</b><span>รออนุมัติ ' + money(tp) + '</span></div></div>' +
+      '<div class="kpi k-ok"><div class="kpi-ic"><i class="bi bi-piggy-bank"></i></div><div><small>คงเหลือสุทธิ</small><b>' + money(tr) + '</b><span>ความก้าวหน้าเฉลี่ย ' + avgProg.toFixed(0) + '%</span></div></div>' +
+      '</div>' +
+
+      '<div class="chart-grid">' +
+      '<div class="card"><h3 class="card-t"><i class="bi bi-pie-chart"></i> สัดส่วนสถานะโครงการ</h3><div class="ch"><canvas id="chStatus"></canvas></div></div>' +
+      '<div class="card"><h3 class="card-t"><i class="bi bi-bar-chart"></i> งบประมาณ vs เบิกจ่าย (5 โครงการ)</h3><div class="ch"><canvas id="chBudget"></canvas></div></div>' +
+      '</div>';
+
+    $$('[data-go-p]', content()).forEach(el => el.onclick = () => navigate('projectDetail', el.dataset.goP));
+    $$('[data-go-e]', content()).forEach(el => el.onclick = () => navigate('projectDetail', el.dataset.goE));
+    if ($('#dClear')) $('#dClear').onclick = () => { dashFilter = { year: '', dept: '', status: '' }; renderDash(); };
+    $('#dFilterBtn').onclick = () => openForm({
+      title: 'ค้นหา / กรองโครงการ',
+      submitText: 'ใช้ตัวกรอง',
+      fields: [
+        { name: 'year', label: 'ปีงบประมาณ', type: 'select', options: years, value: dashFilter.year, placeholder: 'ทุกปีงบประมาณ', full: true },
+        { name: 'dept', label: 'ฝ่ายงาน', type: 'select', options: deptOpts(), value: dashFilter.dept, placeholder: 'ทุกฝ่ายงาน', full: true },
+        { name: 'status', label: 'สถานะโครงการ', type: 'select', options: allStatusOpts(), value: dashFilter.status, placeholder: 'ทุกสถานะ', full: true }
+      ],
+      onSubmit: v => { dashFilter = { year: v.year, dept: v.dept, status: v.status }; renderDash(); }
+    });
+
+    ensureChartJs().then(Chart => {
+      if (!Chart) return;
+      const stMap = {};
+      list.forEach(p => { const k = STATUS_TH[p['สถานะ']] || p['สถานะ'] || '-'; stMap[k] = (stMap[k] || 0) + 1; });
+      const c1 = $('#chStatus');
+      if (c1) S.charts.push(new Chart(c1, { type: 'doughnut', data: { labels: Object.keys(stMap), datasets: [{ data: Object.values(stMap), backgroundColor: PALETTE }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } }));
+      const top5 = valid.slice(0, 5);
+      const c2 = $('#chBudget');
+      if (c2) S.charts.push(new Chart(c2, { type: 'bar', data: { labels: top5.map(p => p['รหัสโครงการ'] || p['ชื่อโครงการ'].slice(0, 12)), datasets: [{ label: 'งบประมาณ', data: top5.map(p => num(p._budget)), backgroundColor: '#FDBA74' }, { label: 'เบิกจ่ายแล้ว', data: top5.map(p => num(p._spent)), backgroundColor: '#EA580C' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } }));
+    }).catch(() => {});
+  }
+  renderDash();
+};
+
+/* Projects */
+function projectActionBtns(p) {
+  let b = iconBtn('view', p.projectId, 'bi-eye', 'ดูรายละเอียด', 'i-info');
+  if (has('project.manage') && (p['สถานะ'] === 'Draft' || p['สถานะ'] === 'Revision Required')) b += iconBtn('edit', p.projectId, 'bi-pencil-square', 'แก้ไข');
+  if ((has('project.submit') || /เลขา/.test((S.user && S.user.position) || '')) && (p['สถานะ'] === 'Draft' || p['สถานะ'] === 'Revision Required')) b += iconBtn('submit', p.projectId, 'bi-send', 'ส่งขออนุมัติ', 'i-ok');
+  if ((has('project.approve') || /ประธาน/.test((S.user && S.user.position) || '')) && p['สถานะ'] === 'Pending Approval') b += iconBtn('review', p.projectId, 'bi-check2-square', 'พิจารณาอนุมัติ', 'i-ok');
+  if (has('project.delete')) b += iconBtn('delete', p.projectId, 'bi-trash', 'ลบ', 'i-err');
+  return '<div class="acts">' + b + '</div>';
+}
+async function projectForm(p, done) {
+  p = p || {}; const v = k => p[k] == null ? '' : p[k];
+  const pOpts = peopleSelectOpts();
+  openForm({
+    title: p.projectId ? 'แก้ไขโครงการ' : 'เพิ่มโครงการใหม่',
+    wide: true,
+    fields: [
+      { name: 'ชื่อโครงการ', label: 'ชื่อโครงการ', required: true, full: true, value: v('ชื่อโครงการ') },
+      { name: 'ปีงบประมาณ', label: 'ปีงบประมาณ', type: 'select', required: true, options: S.boot.fiscalYears || [], value: v('ปีงบประมาณ') || S.boot.currentFiscalYear },
+      { name: 'ฝ่ายงาน', label: 'ฝ่ายงาน', type: 'select', required: true, options: deptOpts(), value: v('ฝ่ายงาน') },
+      { name: 'งบประมาณที่ได้รับ', label: 'งบประมาณที่ได้รับ (บาท)', type: 'number', min: 0, step: '0.01', required: true, value: v('งบประมาณที่ได้รับ') },
+      { name: 'สถานที่ดำเนินการ', label: 'สถานที่ดำเนินการ', value: v('สถานที่ดำเนินการ') },
+      { name: 'วันเริ่มต้น', label: 'วันเริ่มต้น', type: 'date', value: v('วันเริ่มต้น') || todayStr() },
+      { name: 'วันสิ้นสุด', label: 'วันสิ้นสุด', type: 'date', value: v('วันสิ้นสุด') || todayStr() },
+      { name: 'ผู้รับผิดชอบ', label: 'ผู้รับผิดชอบ', type: 'select', options: pOpts, value: v('ผู้รับผิดชอบ') || (S.user && S.user.name) || '' },
+      { name: 'ผู้ร่วมรับผิดชอบ', label: 'ผู้ร่วมรับผิดชอบ', type: 'select', options: pOpts, value: v('ผู้ร่วมรับผิดชอบ') },
+      { name: 'วัตถุประสงค์', label: 'วัตถุประสงค์', type: 'textarea', full: true, value: v('วัตถุประสงค์') },
+      { name: 'รายละเอียด', label: 'รายละเอียด', type: 'textarea', full: true, value: v('รายละเอียด') }
+    ],
+    onSubmit: async vals => { vals.projectId = p.projectId || ''; await run('saveProject', vals); toast('บันทึกโครงการเรียบร้อย'); done && done(); }
+  });
+}
+PAGES.projects = async function () {
+  const rows = await run('listProjects');
+  const reload = () => navigate('projects');
+  content().innerHTML = '<div class="page-head"><div><h2>โครงการ</h2><p>เพิ่ม ส่งขออนุมัติ และติดตามสถานะโครงการ</p></div>' + (has('project.manage') ? '<button type="button" class="btn btn-pri" id="pAdd"><i class="bi bi-plus-lg"></i> เพิ่มโครงการ</button>' : '') + '</div>' +
+    '<div class="card"><div class="filters"><div class="f"><label>ปีงบประมาณ</label><select id="pfYear">' + opt(S.boot.fiscalYears || [], '', 'ทุกปี') + '</select></div><div class="f"><label>ฝ่ายงาน</label><select id="pfDept">' + opt(deptOpts(), '', 'ทุกฝ่ายงาน') + '</select></div><div class="f"><label>สถานะ</label><select id="pfSt">' + opt(statusOpts(), '', 'ทั้งหมด') + '</select></div></div><div id="pT"></div></div>';
+  const dt = dataTable($('#pT'), {
+    rows: rows, idKey: 'projectId', exportName: 'projects',
+    columns: [
+      { key: 'รหัสโครงการ', label: 'รหัส', cls: 'nowrap' },
+      { key: 'ชื่อโครงการ', label: 'ชื่อโครงการ' },
+      { key: 'งบประมาณที่ได้รับ', label: 'งบประมาณ', cls: 'num', render: r => money(r._budget) },
+      { key: '_spent', label: 'เบิกแล้ว', cls: 'num', render: r => money(r._spent) },
+      { key: '_progress', label: 'ความก้าวหน้า', render: r => pbar(r._progress) },
+      { key: 'สถานะ', label: 'สถานะ', render: r => badge(r['สถานะ']) + ' ' + runBadge(r._runStatus) },
+      { label: 'จัดการ', noSort: true, noSearch: true, noExport: true, render: projectActionBtns }
+    ],
+    onAction: async (act, r) => {
+      if (act === 'view') return navigate('projectDetail', r.projectId);
+      if (act === 'edit') return projectForm(r, reload);
+      if (act === 'submit' && await confirmBox('ส่งโครงการขออนุมัติ?', r['ชื่อโครงการ'])) { await run('projectAction', { projectId: r.projectId, action: 'submit' }); toast('ส่งขออนุมัติแล้ว'); reload(); }
+      if (act === 'review') { const rv = await reviewDialog('พิจารณาอนุมัติโครงการ', r['ชื่อโครงการ']); if (rv) { await run('projectAction', Object.assign({ projectId: r.projectId }, rv)); toast('บันทึกผลการพิจารณาแล้ว'); reload(); } }
+      if (act === 'delete' && await confirmBox('ลบโครงการนี้?', r['ชื่อโครงการ'])) { await run('deleteProject', { projectId: r.projectId }); toast('ลบโครงการแล้ว'); reload(); }
+    }
+  });
+  const apply = () => { const y = $('#pfYear').value, d = $('#pfDept').value, s = $('#pfSt').value; dt.setRows(rows.filter(r => (!y || String(r['ปีงบประมาณ']) === y) && (!d || r['ฝ่ายงาน'] === d) && (!s || r['สถานะ'] === s))); };
+  $('#pfYear').onchange = apply; $('#pfDept').onchange = apply; $('#pfSt').onchange = apply;
+  if ($('#pAdd')) $('#pAdd').onclick = () => projectForm(null, reload);
+};
+
+PAGES.projectDetail = async function (projectId) {
+  if (!projectId) return navigate('projects');
+  const d = await run('getProject', { projectId: projectId });
+  const p = d.project;
+  const reload = () => navigate('projectDetail', projectId);
+  content().innerHTML = '<div class="card"><div class="dh-top"><div><span class="code">' + esc(p['รหัสโครงการ']) + '</span><h2>' + esc(p['ชื่อโครงการ']) + '</h2><div class="chips">' + badge(p['สถานะ']) + ' ' + runBadge(p._runStatus) + '<span class="badge b-gray">ปีงบ ' + esc(p['ปีงบประมาณ']) + '</span></div></div><div class="acts"><button type="button" class="btn btn-ghost btn-sm" onclick="navigate(\'projects\')"><i class="bi bi-arrow-left"></i> กลับ</button>' + projectActionBtns(p) + '</div></div>' +
+    '<div class="mini-kpi"><div><small>งบประมาณ</small><b>' + money(p._budget) + '</b></div><div><small>เบิกจ่ายแล้ว</small><b>' + money(p._spent) + '</b></div><div><small>รออนุมัติ</small><b>' + money(p._pending) + '</b></div><div><small>คงเหลือ</small><b style="color:var(--ok)">' + money(p._remaining) + '</b></div><div><small>ใช้จ่าย</small><b>' + num(p._usage).toFixed(1) + '%</b></div><div><small>ความก้าวหน้า</small><b>' + num(p._progress).toFixed(0) + '%</b></div></div></div>' +
+    '<div class="tabs"><button class="tab on" data-t="info">ข้อมูลโครงการ</button><button class="tab" data-t="act">กิจกรรม (' + d.activities.length + ')</button><button class="tab" data-t="exp">เบิกจ่าย (' + d.expenses.length + ')</button><button class="tab" data-t="prog">ความก้าวหน้า (' + d.progress.length + ')</button><button class="tab" data-t="file">เอกสาร (' + d.files.length + ')</button></div>' +
+    '<div class="card" id="pdBody"></div>';
+  function showTab(t) {
+    $$('.tab', content()).forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    const el = $('#pdBody');
+    if (t === 'info') {
+      el.innerHTML = '<div class="info-grid"><div><small>ฝ่ายงาน</small><p>' + esc(deptName(p['ฝ่ายงาน'])) + '</p></div><div><small>ระยะเวลา</small><p>' + thDate(p['วันเริ่มต้น']) + ' - ' + thDate(p['วันสิ้นสุด']) + '</p></div><div><small>ผู้รับผิดชอบ</small><p>' + esc(p['ผู้รับผิดชอบ'] || '-') + '</p></div><div><small>สถานที่</small><p>' + esc(p['สถานที่ดำเนินการ'] || '-') + '</p></div><div class="full"><small>วัตถุประสงค์</small><p>' + nl(p['วัตถุประสงค์']) + '</p></div><div class="full"><small>รายละเอียด</small><p>' + nl(p['รายละเอียด']) + '</p></div></div>';
+    } else if (t === 'act') {
+      el.innerHTML = (has('activity.manage') ? '<div class="tb-actions"><button type="button" class="btn btn-pri btn-sm" id="pdAddAct"><i class="bi bi-plus-lg"></i> เพิ่มกิจกรรม</button></div>' : '') + '<div id="pdT"></div>';
+      activityTable($('#pdT'), d.activities, reload, false);
+      if ($('#pdAddAct')) $('#pdAddAct').onclick = () => activityForm(null, projectId, reload);
+    } else if (t === 'exp') {
+      el.innerHTML = (has('expense.manage') ? '<div class="tb-actions"><button type="button" class="btn btn-pri btn-sm" id="pdAddExp"><i class="bi bi-plus-lg"></i> บันทึกเบิกจ่าย</button></div>' : '') + '<div id="pdT"></div>';
+      expenseTable($('#pdT'), d.expenses, reload, false);
+      if ($('#pdAddExp')) $('#pdAddExp').onclick = () => expenseForm(null, projectId, reload);
+    } else if (t === 'prog') {
+      el.innerHTML = (has('progress.manage') ? '<div class="tb-actions"><button type="button" class="btn btn-pri btn-sm" id="pdAddProg"><i class="bi bi-plus-lg"></i> รายงานความก้าวหน้า</button></div>' : '') + '<div id="pdT"></div>';
+      progressTable($('#pdT'), d.progress, reload, false);
+      if ($('#pdAddProg')) $('#pdAddProg').onclick = () => progressForm(null, projectId, reload);
+    } else if (t === 'file') {
+      el.innerHTML = (has('file.upload') ? '<div class="tb-actions"><button type="button" class="btn btn-pri btn-sm" id="pdAddFile"><i class="bi bi-cloud-arrow-up"></i> อัปโหลดเอกสาร</button></div>' : '') + '<div id="pdT"></div>';
+      fileTable($('#pdT'), d.files, reload, false);
+      if ($('#pdAddFile')) $('#pdAddFile').onclick = () => uploadDialog({ projectId: projectId, refType: 'Project' }, reload);
+    }
+  }
+  $$('.tab', content()).forEach(b => b.onclick = () => showTab(b.dataset.t));
+  showTab('info');
+};
+
+/* Activities */
+function activityTable(el, rows, reload, showProject) {
+  const cols = [{ key: 'ชื่อกิจกรรม', label: 'ชื่อกิจกรรม' }];
+  if (showProject) cols.push({ key: '_projectName', label: 'โครงการ' });
+  cols.push({ key: 'งบประมาณกิจกรรม', label: 'งบประมาณ', cls: 'num', render: r => money(r['งบประมาณกิจกรรม']) }, { key: 'ร้อยละความสำเร็จ', label: 'ความสำเร็จ', render: r => pbar(r['ร้อยละความสำเร็จ']) }, { key: 'สถานะ', label: 'สถานะ', render: r => runBadge(r['สถานะ']) });
+  if (has('activity.manage')) cols.push({ label: 'จัดการ', noSort: true, noSearch: true, noExport: true, render: r => '<div class="acts">' + iconBtn('edit', r.activityId, 'bi-pencil-square', 'แก้ไข') + iconBtn('delete', r.activityId, 'bi-trash', 'ลบ', 'i-err') + '</div>' });
+  return dataTable(el, { rows: rows, idKey: 'activityId', exportName: 'activities', columns: cols, empty: 'ยังไม่มีกิจกรรม', onAction: async (act, r) => { if (act === 'edit') return activityForm(r, r.projectId, reload); if (act === 'delete' && await confirmBox('ลบกิจกรรมนี้?', r['ชื่อกิจกรรม'])) { await run('deleteActivity', { activityId: r.activityId }); toast('ลบแล้ว'); reload(); } } });
+}
+async function activityForm(a, presetProject, done) {
+  a = a || {}; const v = k => a[k] == null ? '' : a[k];
+  const projects = await run('listProjects');
+  openForm({
+    title: a.activityId ? 'แก้ไขกิจกรรม' : 'เพิ่มกิจกรรม', wide: true,
+    fields: [
+      { name: 'projectId', label: 'โครงการ', type: 'select', required: true, full: true, options: projOpts(projects), value: a.projectId || presetProject || '' },
+      { name: 'ชื่อกิจกรรม', label: 'ชื่อกิจกรรม', required: true, full: true, value: v('ชื่อกิจกรรม') },
+      { name: 'งบประมาณกิจกรรม', label: 'งบประมาณกิจกรรม', type: 'number', min: 0, step: '0.01', value: v('งบประมาณกิจกรรม') },
+      { name: 'ผู้รับผิดชอบ', label: 'ผู้รับผิดชอบ', type: 'select', options: peopleSelectOpts(), value: v('ผู้รับผิดชอบ') || (S.user && S.user.name) || '' },
+      { name: 'ร้อยละความสำเร็จ', label: 'ความสำเร็จ (%)', type: 'number', min: 0, max: 100, value: v('ร้อยละความสำเร็จ') || 0 },
+      { name: 'สถานะ', label: 'สถานะ', type: 'select', noPh: true, options: ['ยังไม่เริ่ม', 'กำลังดำเนินการ', 'เสร็จสิ้น', 'ล่าช้า'], value: v('สถานะ') || 'ยังไม่เริ่ม' }
+    ],
+    onSubmit: async vals => { vals.activityId = a.activityId || ''; await run('saveActivity', vals); toast('บันทึกกิจกรรมแล้ว'); done && done(); }
+  });
+}
+PAGES.activities = async function () {
+  const [rows, projects] = await Promise.all([run('listActivities'), run('listProjects')]);
+  content().innerHTML = '<div class="page-head"><div><h2>กิจกรรมโครงการ</h2></div>' + (has('activity.manage') ? '<button type="button" class="btn btn-pri" id="aAdd"><i class="bi bi-plus-lg"></i> เพิ่มกิจกรรม</button>' : '') + '</div><div class="card"><div class="filters"><div class="f"><label>โครงการ</label><select id="afProj">' + opt(projOpts(projects), '', 'ทุกโครงการ') + '</select></div></div><div id="aT"></div></div>';
+  const reload = () => navigate('activities');
+  const dt = activityTable($('#aT'), rows, reload, true);
+  $('#afProj').onchange = () => { const p = $('#afProj').value; dt.setRows(rows.filter(r => !p || r.projectId === p)); };
+  if ($('#aAdd')) $('#aAdd').onclick = () => activityForm(null, $('#afProj').value, reload);
+};
+
+/* Expenses */
+function expenseTable(el, rows, reload, showProject) {
+  const cols = [{ key: 'วันที่', label: 'วันที่', cls: 'nowrap', render: r => thDate(r['วันที่']) }];
+  if (showProject) cols.push({ key: '_projectName', label: 'โครงการ' });
+  cols.push(
+    { key: 'รายละเอียด', label: 'รายละเอียด' },
+    { key: 'จำนวนเงิน', label: 'จำนวนเงิน', cls: 'num', render: r => money(r['จำนวนเงิน']) },
+    { key: 'สถานะ', label: 'สถานะ', render: r => badge(r['สถานะ']) },
+    { label: 'จัดการ', noSort: true, noSearch: true, noExport: true, render: r => {
+      let b = '';
+      if (has('expense.manage') && (r['สถานะ'] === 'Draft' || r['สถานะ'] === 'Revision Required')) b += iconBtn('edit', r.expenseId, 'bi-pencil-square', 'แก้ไข') + iconBtn('submit', r.expenseId, 'bi-send', 'ส่งอนุมัติ', 'i-ok');
+      if (has('expense.approve') && r['สถานะ'] === 'Pending Approval') b += iconBtn('review', r.expenseId, 'bi-check2-square', 'พิจารณา', 'i-ok');
+      if (has('expense.delete')) b += iconBtn('delete', r.expenseId, 'bi-trash', 'ลบ', 'i-err');
+      return '<div class="acts">' + (b || '-') + '</div>';
+    } }
+  );
+  return dataTable(el, {
+    rows: rows, idKey: 'expenseId', exportName: 'expenses', columns: cols, empty: 'ยังไม่มีรายการเบิกจ่าย',
+    onAction: async (act, r) => {
+      if (act === 'edit') return expenseForm(r, r.projectId, reload);
+      if (act === 'submit' && await confirmBox('ส่งรายการเบิกจ่ายขออนุมัติ?', r['รายละเอียด'])) { await run('expenseAction', { expenseId: r.expenseId, action: 'submit' }); toast('ส่งขออนุมัติแล้ว'); reload(); }
+      if (act === 'review') { const rv = await reviewDialog('พิจารณาการเบิกจ่าย', r['รายละเอียด']); if (rv) { await run('expenseAction', Object.assign({ expenseId: r.expenseId }, rv)); toast('บันทึกแล้ว'); reload(); } }
+      if (act === 'delete' && await confirmBox('ลบรายการเบิกจ่ายนี้?', r['รายละเอียด'])) { await run('deleteExpense', { expenseId: r.expenseId }); toast('ลบแล้ว'); reload(); }
+    }
+  });
+}
+async function expenseForm(e, presetProject, done) {
+  e = e || {}; const v = k => e[k] == null ? '' : e[k];
+  const projects = await run('listProjects');
+  openForm({
+    title: e.expenseId ? 'แก้ไขการเบิกจ่าย' : 'บันทึกการเบิกจ่าย', wide: true,
+    fields: [
+      { name: 'projectId', label: 'โครงการ', type: 'select', required: true, full: true, options: projOpts(projects), value: e.projectId || presetProject || '' },
+      { name: 'วันที่', label: 'วันที่เบิกจ่าย', type: 'date', required: true, value: v('วันที่') || todayStr() },
+      { name: 'จำนวนเงิน', label: 'จำนวนเงิน (บาท)', type: 'number', min: 0, step: '0.01', required: true, value: v('จำนวนเงิน') },
+      { name: 'ประเภทค่าใช้จ่าย', label: 'ประเภทค่าใช้จ่าย', value: v('ประเภทค่าใช้จ่าย'), ph: 'เช่น ค่าวัสดุ, ค่าอาหารว่าง' },
+      { name: 'ผู้เบิก', label: 'ผู้เบิก', type: 'select', options: peopleSelectOpts(), value: v('ผู้เบิก') || (S.user && S.user.name) || '' },
+      { name: 'รายละเอียด', label: 'รายละเอียด', type: 'textarea', required: true, full: true, value: v('รายละเอียด') },
+      { name: 'files', label: 'หลักฐานการเบิกจ่าย (ถ่ายสด / เลือกรูปได้ไม่จำกัด)', type: 'evidence', full: true }
+    ],
+    onSubmit: async vals => {
+      const files = vals.files || [];
+      delete vals.files;
+      vals.expenseId = e.expenseId || '';
+      const saved = await run('saveExpense', vals);
+      const eid = (saved && saved.expenseId) || vals.expenseId;
+      if (files.length && eid) { validateFiles(files); await uploadFiles(files, { projectId: vals.projectId, refType: 'Expense', refId: eid }); }
+      toast('บันทึกการเบิกจ่ายเรียบร้อย');
+      done && done();
+    }
+  });
+}
+
+PAGES.expenses = async function () {
+  const [rows, projects] = await Promise.all([run('listExpenses'), run('listProjects')]);
+  content().innerHTML = '<div class="page-head"><div><h2>การเบิกจ่ายงบประมาณ</h2><p>ถ่ายภาพหลักฐานสดจากกล้องและแนบรูปได้ไม่จำกัด</p></div>' + (has('expense.manage') ? '<button type="button" class="btn btn-pri" id="eAdd"><i class="bi bi-plus-lg"></i> บันทึกการเบิกจ่าย</button>' : '') + '</div><div class="card"><div class="filters"><div class="f"><label>โครงการ</label><select id="efProj">' + opt(projOpts(projects), '', 'ทุกโครงการ') + '</select></div><div class="f"><label>สถานะ</label><select id="efSt">' + opt(statusOpts(), '', 'ทั้งหมด') + '</select></div></div><div id="eT"></div></div>';
+  const reload = () => navigate('expenses');
+  const dt = expenseTable($('#eT'), rows, reload, true);
+  const apply = () => { const p = $('#efProj').value, s = $('#efSt').value; dt.setRows(rows.filter(r => (!p || r.projectId === p) && (!s || r['สถานะ'] === s))); };
+  $('#efProj').onchange = apply; $('#efSt').onchange = apply;
+  if ($('#eAdd')) $('#eAdd').onclick = () => expenseForm(null, $('#efProj').value, reload);
+};
+
+/* Progress, Files, Banks */
+function progressTable(el, rows, reload, showProject) {
+  const cols = [{ key: 'วันที่รายงาน', label: 'วันที่รายงาน', cls: 'nowrap', render: r => thDate(r['วันที่รายงาน']) }];
+  if (showProject) cols.push({ key: '_projectName', label: 'โครงการ' });
+  cols.push({ key: 'รายละเอียดการดำเนินงาน', label: 'การดำเนินงาน', render: r => nl(r['รายละเอียดการดำเนินงาน']) }, { key: 'ความก้าวหน้า %', label: 'ความก้าวหน้า', render: r => pbar(r['ความก้าวหน้า %']) });
+  if (has('progress.manage')) cols.push({ label: 'จัดการ', noSort: true, noSearch: true, noExport: true, render: r => '<div class="acts">' + iconBtn('edit', r.progressId, 'bi-pencil-square', 'แก้ไข') + iconBtn('delete', r.progressId, 'bi-trash', 'ลบ', 'i-err') + '</div>' });
+  return dataTable(el, { rows: rows, idKey: 'progressId', exportName: 'progress', columns: cols, empty: 'ยังไม่มีรายงานความก้าวหน้า', onAction: async (act, r) => { if (act === 'edit') return progressForm(r, r.projectId, reload); if (act === 'delete' && await confirmBox('ลบรายงานนี้?')) { await run('deleteProgress', { progressId: r.progressId }); toast('ลบแล้ว'); reload(); } } });
+}
+async function progressForm(g, presetProject, done) {
+  g = g || {}; const v = k => g[k] == null ? '' : g[k];
+  const projects = (await run('listProjects')).filter(p => p['สถานะ'] === 'Approved');
+  if (!projects.length) return SW.fire({ icon: 'info', title: 'ยังไม่มีโครงการที่อนุมัติแล้ว' });
+  openForm({ title: g.progressId ? 'แก้ไขรายงานความก้าวหน้า' : 'รายงานความก้าวหน้า', wide: true, fields: [{ name: 'projectId', label: 'โครงการ', type: 'select', required: true, full: true, options: projOpts(projects), value: g.projectId || presetProject || '' }, { name: 'วันที่รายงาน', label: 'วันที่รายงาน', type: 'date', required: true, value: v('วันที่รายงาน') || todayStr() }, { name: 'ความก้าวหน้า %', label: 'ความก้าวหน้า (%)', type: 'number', min: 0, max: 100, required: true, value: v('ความก้าวหน้า %') }, { name: 'รายละเอียดการดำเนินงาน', label: 'รายละเอียด', type: 'textarea', required: true, full: true, value: v('รายละเอียดการดำเนินงาน') }, { name: 'ผลงานที่เกิดขึ้น', label: 'ผลงานที่เกิดขึ้น', type: 'textarea', full: true, value: v('ผลงานที่เกิดขึ้น') }, { name: 'ปัญหา/อุปสรรค', label: 'ปัญหา/อุปสรรค', type: 'textarea', value: v('ปัญหา/อุปสรรค') }, { name: 'แนวทางแก้ไข', label: 'แนวทางแก้ไข', type: 'textarea', value: v('แนวทางแก้ไข') }], onSubmit: async vals => { vals.progressId = g.progressId || ''; await run('saveProgress', vals); toast('บันทึกเรียบร้อย'); done && done(); } });
+}
+PAGES.progress = async function () {
+  const [rows, projects] = await Promise.all([run('listProgress'), run('listProjects')]);
+  content().innerHTML = '<div class="page-head"><div><h2>รายงานความก้าวหน้า</h2></div>' + (has('progress.manage') ? '<button type="button" class="btn btn-pri" id="gAdd"><i class="bi bi-plus-lg"></i> รายงานความก้าวหน้า</button>' : '') + '</div><div class="card"><div class="filters"><div class="f"><label>โครงการ</label><select id="gfProj">' + opt(projOpts(projects), '', 'ทุกโครงการ') + '</select></div></div><div id="gT"></div></div>';
+  const reload = () => navigate('progress');
+  const dt = progressTable($('#gT'), rows, reload, true);
+  $('#gfProj').onchange = () => { const p = $('#gfProj').value; dt.setRows(rows.filter(r => !p || r.projectId === p)); };
+  if ($('#gAdd')) $('#gAdd').onclick = () => progressForm(null, $('#gfProj').value, reload);
+};
+
+function fileTable(el, rows, reload, showProject) {
+  const cols = [{ key: 'ชื่อไฟล์', label: 'ชื่อไฟล์', render: r => '<i class="bi ' + fileIcon(r['ชนิดไฟล์']) + '" style="color:var(--pri)"></i> <a href="' + esc(r.URL) + '" target="_blank" rel="noopener">' + esc(r['ชื่อไฟล์']) + '</a>' }];
+  if (showProject) cols.push({ key: '_projectName', label: 'โครงการ' });
+  cols.push({ key: 'ขนาด(ไบต์)', label: 'ขนาด', cls: 'num', render: r => fsize(r['ขนาด(ไบต์)']) }, { key: 'วันที่อัปโหลด', label: 'วันที่', cls: 'nowrap', render: r => thDateTime(r['วันที่อัปโหลด']) }, { label: 'จัดการ', noSort: true, noSearch: true, noExport: true, render: r => '<div class="acts"><a class="ibtn i-info" href="' + esc(r.URL) + '" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i></a>' + (has('file.delete') ? iconBtn('delete', r.fileId, 'bi-trash', 'ลบ', 'i-err') : '') + '</div>' });
+  return dataTable(el, { rows: rows, idKey: 'fileId', exportName: 'files', columns: cols, empty: 'ยังไม่มีเอกสาร', onAction: async (act, r) => { if (act === 'delete' && await confirmBox('ลบไฟล์นี้?', r['ชื่อไฟล์'])) { await run('deleteFile', { fileId: r.fileId }); toast('ลบแล้ว'); reload(); } } });
+}
+async function uploadDialog(meta, done, title) {
+  let projects = null;
+  if (!meta.projectId) { projects = await run('listProjects'); if (!projects.length) return SW.fire({ icon: 'info', title: 'ยังไม่มีโครงการ' }); }
+  const fields = [];
+  if (projects) fields.push({ name: 'projectId', label: 'โครงการ', type: 'select', required: true, full: true, options: projOpts(projects) });
+  fields.push({ name: 'files', label: 'ถ่ายภาพหรือเลือกไฟล์ (ไม่จำกัดจำนวน)', type: 'evidence', required: true, full: true });
+  openForm({ title: title || 'อัปโหลดเอกสาร', wide: true, fields: fields, submitText: 'อัปโหลด', onSubmit: async v => { validateFiles(v.files); const n = await uploadFiles(v.files, Object.assign({}, meta, { projectId: meta.projectId || v.projectId })); toast('อัปโหลดสำเร็จ ' + n + ' ไฟล์'); done && done(); } });
+}
+PAGES.files = async function () {
+  const [rows, projects] = await Promise.all([run('listFiles'), run('listProjects')]);
+  content().innerHTML = '<div class="page-head"><div><h2>เอกสาร/ไฟล์โครงการ</h2></div>' + (has('file.upload') ? '<button type="button" class="btn btn-pri" id="fAdd"><i class="bi bi-cloud-arrow-up"></i> อัปโหลดเอกสาร</button>' : '') + '</div><div class="card"><div class="filters"><div class="f"><label>โครงการ</label><select id="ffProj">' + opt(projOpts(projects), '', 'ทุกโครงการ') + '</select></div></div><div id="fT"></div></div>';
+  const reload = () => navigate('files');
+  const dt = fileTable($('#fT'), rows, reload, true);
+  $('#ffProj').onchange = () => { const p = $('#ffProj').value; dt.setRows(rows.filter(x => !p || x.projectId === p)); };
+  if ($('#fAdd')) $('#fAdd').onclick = () => uploadDialog($('#ffProj').value ? { projectId: $('#ffProj').value, refType: 'Project' } : { refType: 'Project' }, reload);
+};
+
+PAGES.banks = async function () {
+  let banks = [];
+  try { banks = await run('listBanks', {}); } catch (e) { banks = []; }
+  const reload = () => navigate('banks');
+  content().innerHTML = '<div class="page-head"><div><h2>บัญชีธนาคาร</h2></div>' + (has('expense.manage') ? '<button type="button" class="btn btn-pri" id="bAdd"><i class="bi bi-plus-lg"></i> เพิ่มบัญชี</button>' : '') + '</div><div class="card"><div id="bT"></div></div>';
+  const form = b => {
+    b = b || {}; const v = k => b[k] == null ? '' : b[k];
+    openForm({ title: b.bankId ? 'แก้ไขบัญชีธนาคาร' : 'เพิ่มบัญชีธนาคาร', fields: [{ name: 'bankName', label: 'ชื่อธนาคาร', required: true, value: v('bankName') }, { name: 'accountNo', label: 'เลขที่บัญชี', required: true, value: v('accountNo') }, { name: 'accountName', label: 'ชื่อบัญชี', required: true, value: v('accountName') }, { name: 'branch', label: 'สาขา', value: v('branch') }], onSubmit: async vals => { vals.bankId = b.bankId || ''; await run('saveBank', vals); toast('บันทึกแล้ว'); reload(); } });
+  };
+  dataTable($('#bT'), { rows: banks, idKey: 'bankId', exportName: 'banks', empty: 'ยังไม่มีบัญชีธนาคาร', columns: [{ key: 'bankName', label: 'ธนาคาร' }, { key: 'accountNo', label: 'เลขที่บัญชี' }, { key: 'accountName', label: 'ชื่อบัญชี' }, { label: 'จัดการ', noSort: true, noSearch: true, noExport: true, render: r => has('expense.manage') ? '<div class="acts">' + iconBtn('edit', r.bankId, 'bi-pencil-square', 'แก้ไข') + iconBtn('delete', r.bankId, 'bi-trash', 'ลบ', 'i-err') + '</div>' : '-' }], onAction: async (act, r) => { if (act === 'edit') return form(r); if (act === 'delete' && await confirmBox('ลบบัญชีนี้?')) { await run('deleteBank', { bankId: r.bankId }); toast('ลบแล้ว'); reload(); } } });
+  if ($('#bAdd')) $('#bAdd').onclick = () => form(null);
+};
+
+/* Simple Report */
+function paperHead(docTitle, docNo) {
+  const org = S.boot.settings.ORG_NAME || CFG.org;
+  return '<div class="rpt-simple-head">' +
+    '<img src="' + esc(OFFICIAL_LOGO_URL) + '" alt="โลโก้">' +
+    '<div><h2>' + esc(docTitle) + '</h2>' +
+    '<div class="rpt-meta">' + esc(org) + (docNo ? ' · รหัส ' + esc(docNo) : '') + ' · วันที่ ' + esc(thDate(todayStr())) + '</div></div></div>';
+}
+function signBlock() {
+  const reporterName = (S.user && S.user.name) || '-';
+  return '<div class="paper-foot"><span>ระบบติดตามงบประมาณ CYC KHAMAHUAN</span><span>จัดทำโดย ' + esc(reporterName) + ' · พิมพ์เมื่อ ' + esc(nowTH()) + '</span></div>';
+}
+function buildProjectReport(d) {
+  const p = d.project, appr = d.expenses.filter(e => e['สถานะ'] === 'Approved');
+  const kpi = '<div class="mini-kpi" style="margin-bottom:14px">' +
+    '<div><small>งบประมาณที่ได้รับ</small><b>' + money(p._budget) + '</b></div>' +
+    '<div><small>เบิกจ่ายแล้ว</small><b>' + money(p._spent) + '</b></div>' +
+    '<div><small>รออนุมัติ</small><b>' + money(p._pending) + '</b></div>' +
+    '<div><small>คงเหลือ</small><b style="color:var(--ok)">' + money(p._remaining) + '</b></div>' +
+    '<div><small>ใช้จ่าย</small><b>' + num(p._usage).toFixed(2) + '%</b></div>' +
+    '<div><small>ความก้าวหน้า</small><b>' + num(p._progress).toFixed(0) + '%</b></div></div>';
+  const expList = appr.length ? '<div class="mini-list">' + appr.map(e =>
+    '<div class="mini" style="cursor:default"><div><b>' + esc(e['รายละเอียด']) + '</b><small>' + esc(e['เลขที่รายการ']) + ' · ' + thDate(e['วันที่']) + ' · ' + esc(e['ประเภทค่าใช้จ่าย']) + '</small></div><b style="color:var(--pri-d);white-space:nowrap">' + money(e['จำนวนเงิน']) + ' บาท</b></div>'
+  ).join('') + '</div>' : '<div class="empty">ยังไม่มีรายการเบิกจ่าย</div>';
+  const actList = d.activities.length ? '<div class="mini-list">' + d.activities.map((a, i) =>
+    '<div class="mini" style="cursor:default"><div><b>' + (i + 1) + '. ' + esc(a['ชื่อกิจกรรม']) + '</b><small>งบ ' + money(a['งบประมาณกิจกรรม']) + ' บาท · สถานะ: ' + esc(a['สถานะ']) + '</small></div><span class="badge b-pri">' + num(a['ร้อยละความสำเร็จ']) + '%</span></div>'
+  ).join('') + '</div>' : '<div class="empty">ไม่มีกิจกรรม</div>';
+  return '<div class="paper">' + paperHead('รายงานโครงการ: ' + p['ชื่อโครงการ'], p['รหัสโครงการ']) +
+    '<p class="rp-p"><b>ปีงบประมาณ:</b> ' + esc(p['ปีงบประมาณ']) + ' &nbsp;|&nbsp; <b>ระยะเวลา:</b> ' + thDate(p['วันเริ่มต้น']) + ' - ' + thDate(p['วันสิ้นสุด']) + ' &nbsp;|&nbsp; <b>สถานที่:</b> ' + esc(p['สถานที่ดำเนินการ'] || '-') + '</p>' +
+    '<h4>1. สรุปงบประมาณโครงการ</h4>' + kpi +
+    '<h4>2. รายการเบิกจ่าย (อนุมัติแล้ว ' + appr.length + ' รายการ)</h4>' + expList +
+    '<h4>3. กิจกรรมของโครงการ (' + d.activities.length + ' กิจกรรม)</h4>' + actList +
+    signBlock() + '</div>';
+}
+function buildSummaryReport(list, year) {
+  const valid = list.filter(p => p['สถานะ'] !== 'Rejected');
+  const tb = valid.reduce((s, p) => s + p._budget, 0), ts = valid.reduce((s, p) => s + p._spent, 0);
+  const kpi = '<div class="mini-kpi" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px">' +
+    '<div><small>งบประมาณรวม</small><b>' + money(tb) + ' บาท</b></div>' +
+    '<div><small>เบิกจ่ายแล้วรวม</small><b style="color:var(--pri-d)">' + money(ts) + ' บาท</b></div>' +
+    '<div><small>คงเหลือรวม</small><b style="color:var(--ok)">' + money(tb - ts) + ' บาท</b></div></div>';
+  const items = list.length ? '<div class="mini-list">' + list.map((p, i) =>
+    '<div class="mini" style="cursor:default"><div><b>' + (i + 1) + '. ' + esc(p['ชื่อโครงการ']) + '</b><small>' + esc(p['รหัสโครงการ']) + ' · งบ ' + money(p._budget) + ' · เบิกแล้ว ' + money(p._spent) + ' · คงเหลือ ' + money(p._remaining) + '</small></div><span class="badge b-info">' + num(p._progress).toFixed(0) + '%</span></div>'
+  ).join('') + '</div>' : '<div class="empty">ไม่มีข้อมูลโครงการ</div>';
+  return '<div class="paper">' + paperHead('สรุปผลการดำเนินงานและงบประมาณ ' + (year ? 'ประจำปี ' + year : 'ทั้งหมด'), year || 'สรุป') +
+    kpi + '<h4>รายการโครงการทั้งหมด (' + list.length + ' โครงการ)</h4>' + items +
+    signBlock() + '</div>';
+}
+async function exportPdf(name) {
+  const el = $('#printArea .paper');
+  if (!el) return;
+  showLoading(true, 'กำลังสร้างไฟล์ PDF ขนาด A4...');
+  try {
+    const pdfLib = await ensureHtml2Pdf();
+    await pdfLib().set({ margin: [15, 15, 15, 15], filename: name + '.pdf', image: { type: 'jpeg', quality: 0.96 }, html2canvas: { scale: 2, useCORS: true, logging: false }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['avoid-all', 'css', 'legacy'] } }).from(el).save();
+    toast('ส่งออกไฟล์ PDF เรียบร้อย');
+  } catch (e) { fail(e); } finally { showLoading(false); }
+}
+PAGES.reports = async function () {
+  const projects = await run('listProjects');
+  content().innerHTML = '<div class="card"><div class="filters"><div class="f"><label>ประเภทรายงาน</label><select id="rType"><option value="project">รายงานรายโครงการ</option><option value="summary">รายงานสรุปงบประมาณภาพรวม</option></select></div><div class="f" id="rProjBox"><label>โครงการ</label><select id="rProj">' + opt(projOpts(projects), '', '-- เลือกโครงการ --') + '</select></div><div class="f hidden" id="rYearBox"><label>ปีงบประมาณ</label><select id="rYear">' + opt(S.boot.fiscalYears, S.boot.currentFiscalYear, 'ทั้งหมด') + '</select></div><div><button type="button" class="btn btn-pri" id="rGo"><i class="bi bi-file-earmark-text"></i> สร้างรายงาน</button></div></div></div>' +
+    '<div class="tb-actions hidden" id="rActs"><button type="button" class="btn btn-ghost" id="rPrint"><i class="bi bi-printer"></i> พิมพ์ A4</button><button type="button" class="btn btn-pri" id="rPdf"><i class="bi bi-filetype-pdf"></i> ส่งออก PDF</button></div>' +
+    '<div id="printArea"><div class="card empty">เลือกประเภทรายงานแล้วกด "สร้างรายงาน"</div></div>';
+  let fname = 'report';
+  $('#rType').onchange = () => { const s = $('#rType').value === 'summary'; $('#rProjBox').classList.toggle('hidden', s); $('#rYearBox').classList.toggle('hidden', !s); };
+  $('#rGo').onclick = async () => {
+    try {
+      if ($('#rType').value === 'project') {
+        const id = $('#rProj').value; if (!id) return SW.fire({ icon: 'warning', title: 'กรุณาเลือกโครงการ' });
+        const d = await run('projectReport', { projectId: id });
+        $('#printArea').innerHTML = buildProjectReport(d);
+        fname = 'รายงานโครงการ_' + (d.project['รหัสโครงการ'] || id);
+      } else {
+        const y = $('#rYear').value;
+        $('#printArea').innerHTML = buildSummaryReport(projects.filter(p => !y || String(p['ปีงบประมาณ']) === y), y);
+        fname = 'สรุปงบประมาณ_' + (y || 'ทั้งหมด');
+      }
+      $('#rActs').classList.remove('hidden');
+    } catch (e) { fail(e); }
+  };
+  $('#rPrint').onclick = () => window.print();
+  $('#rPdf').onclick = () => exportPdf(fname);
+};
+
+/* Admin Pages */
+PAGES.users = async function () {
+  const rows = await run('listUsers');
+  const reload = () => navigate('users');
+  const roleOpts = Object.keys(S.boot.roles).filter(r => r !== 'guest').map(r => ({ value: r, label: S.boot.roles[r] }));
+  const posOpts = Array.from(new Set(positionSelectOpts().concat(rows.map(u => String(u['ตำแหน่ง'] || '').trim()).filter(Boolean))));
+  content().innerHTML = '<div class="page-head"><div><h2>ผู้ใช้งานระบบ</h2></div><button type="button" class="btn btn-pri" id="uAdd"><i class="bi bi-person-plus"></i> เพิ่มผู้ใช้</button></div><div class="card"><div id="uT"></div></div>';
+  const form = u => { u = u || {}; openForm({ title: u.userId ? 'แก้ไขผู้ใช้' : 'เพิ่มผู้ใช้ใหม่', fields: [{ name: 'Username', label: 'Username', required: true, value: u.Username || '' }, { name: 'Password', label: 'รหัสผ่าน', type: 'password', required: !u.userId }, { name: 'ชื่อ-นามสกุล', label: 'ชื่อ-นามสกุล', required: true, value: u['ชื่อ-นามสกุล'] || '' }, { name: 'ตำแหน่ง', label: 'ตำแหน่ง', type: 'select', options: posOpts, value: u['ตำแหน่ง'] || '', placeholder: '-- เลือกตำแหน่ง --' }, { name: 'ฝ่ายงาน', label: 'ฝ่ายงาน', type: 'select', options: deptOpts(), value: u['ฝ่ายงาน'] || '' }, { name: 'Role', label: 'บทบาท', type: 'select', required: true, options: roleOpts, value: u.Role || '' }, { name: 'สถานะ', label: 'สถานะ', type: 'select', noPh: true, options: ['ใช้งาน', 'ระงับ'], value: u['สถานะ'] || 'ใช้งาน' }], onSubmit: async v => { v.userId = u.userId || ''; await run('saveUser', v); toast('บันทึกแล้ว'); reload(); } }); };
+  dataTable($('#uT'), { rows: rows, idKey: 'userId', exportName: 'users', empty: 'ยังไม่มีผู้ใช้', columns: [{ key: 'Username', label: 'Username' }, { key: 'ชื่อ-นามสกุล', label: 'ชื่อ-นามสกุล' }, { key: 'ตำแหน่ง', label: 'ตำแหน่ง' }, { key: '_roleLabel', label: 'บทบาท' }, { key: 'สถานะ', label: 'สถานะ' }, { label: 'จัดการ', noSort: true, noSearch: true, noExport: true, render: r => '<div class="acts">' + iconBtn('edit', r.userId, 'bi-pencil-square', 'แก้ไข') + (r.userId !== S.user.userId ? iconBtn('delete', r.userId, 'bi-trash', 'ลบ', 'i-err') : '') + '</div>' }], onAction: async (act, r) => { if (act === 'edit') return form(r); if (act === 'delete' && await confirmBox('ลบผู้ใช้นี้?')) { await run('deleteUser', { userId: r.userId }); toast('ลบแล้ว'); reload(); } } });
+  $('#uAdd').onclick = () => form(null);
+};
+
+PAGES.departments = async function () {
+  const rows = await run('listDepartments');
+  const reload = () => navigate('departments');
+  content().innerHTML = '<div class="page-head"><div><h2>ฝ่ายงาน</h2></div><button type="button" class="btn btn-pri" id="dAdd"><i class="bi bi-plus-lg"></i> เพิ่มฝ่ายงาน</button></div><div class="card"><div id="dT"></div></div>';
+  const form = d => { d = d || {}; openForm({ title: d.departmentId ? 'แก้ไขฝ่ายงาน' : 'เพิ่มฝ่ายงาน', fields: [{ name: 'ชื่อฝ่ายงาน', label: 'ชื่อฝ่ายงาน', required: true, full: true, value: d['ชื่อฝ่ายงาน'] || '' }, { name: 'คำอธิบาย', label: 'คำอธิบาย', type: 'textarea', full: true, value: d['คำอธิบาย'] || '' }, { name: 'สถานะ', label: 'สถานะ', type: 'select', noPh: true, options: ['ใช้งาน', 'ไม่ใช้งาน'], value: d['สถานะ'] || 'ใช้งาน' }], onSubmit: async v => { v.departmentId = d.departmentId || ''; await run('saveDepartment', v); toast('บันทึกแล้ว'); reload(); } }); };
+  dataTable($('#dT'), { rows: rows, idKey: 'departmentId', exportName: 'departments', empty: 'ยังไม่มีฝ่ายงาน', columns: [{ key: 'ชื่อฝ่ายงาน', label: 'ชื่อฝ่ายงาน' }, { key: 'คำอธิบาย', label: 'คำอธิบาย' }, { key: 'สถานะ', label: 'สถานะ' }, { label: 'จัดการ', noSort: true, noSearch: true, noExport: true, render: r => '<div class="acts">' + iconBtn('edit', r.departmentId, 'bi-pencil-square', 'แก้ไข') + iconBtn('delete', r.departmentId, 'bi-trash', 'ลบ', 'i-err') + '</div>' }], onAction: async (act, r) => { if (act === 'edit') return form(r); if (act === 'delete' && await confirmBox('ลบฝ่ายงานนี้?')) { await run('deleteDepartment', { departmentId: r.departmentId }); toast('ลบแล้ว'); reload(); } } });
+  $('#dAdd').onclick = () => form(null);
+};
+
+PAGES.settings = async function () {
+  const d = await run('getSettings');
+  content().innerHTML = '<div class="card"><h3 class="card-t"><i class="bi bi-sliders"></i> การตั้งค่าระบบ</h3><div class="form-grid">' +
+    d.items.map(s => '<div class="field"><label>' + esc(s.desc || s.key) + '</label><input data-key="' + esc(s.key) + '" value="' + esc(s.value) + '"></div>').join('') +
+    '</div><div class="tb-actions"><button type="button" class="btn btn-pri" id="sSave"><i class="bi bi-save"></i> บันทึกการตั้งค่า</button></div></div>' +
+    '<div class="card"><h3 class="card-t"><i class="bi bi-cloud-download"></i> สำรองข้อมูล</h3><button type="button" class="btn btn-pri" id="sBackup"><i class="bi bi-cloud-arrow-down"></i> สำรองข้อมูลตอนนี้</button></div>';
+  $('#sSave').onclick = async () => { const items = {}; $$('[data-key]', content()).forEach(e => items[e.dataset.key] = e.value.trim()); await run('saveSettings', { items: items }); toast('บันทึกการตั้งค่าแล้ว'); };
+  $('#sBackup').onclick = async () => { if (!await confirmBox('สำรองข้อมูลตอนนี้?')) return; const r = await run('backup'); SW.fire({ icon: 'success', title: 'สำรองข้อมูลเรียบร้อย', html: 'ไฟล์: <b>' + esc(r.name) + '</b>' }); };
+};
+
+PAGES.logs = async function () {
+  const rows = await run('listLogs');
+  content().innerHTML = '<div class="page-head"><div><h2>Audit Log</h2></div></div><div class="card"><div id="lT"></div></div>';
+  dataTable($('#lT'), { rows: rows, idKey: 'logId', exportName: 'audit_log', pageSize: 25, columns: [{ key: 'วันที่เวลา', label: 'วันที่เวลา', cls: 'nowrap', render: r => thDateTime(r['วันที่เวลา']) }, { key: 'Username', label: 'ผู้ใช้' }, { key: 'การกระทำ', label: 'การกระทำ' }, { key: 'โมดูล', label: 'โมดูล' }, { key: 'รายละเอียด', label: 'รายละเอียด' }] });
+};
+
+/* Restore Session on Boot */
+(async function init() {
+  const t = store.get('cyc_token');
+  if (!t) return;
+  S.token = t;
+  S.loginAt = store.get('cyc_login_at') || '';
+  S.restoring = true;
+  const cachedBoot = CACHE.get(CACHE.key('bootstrap', {}));
+  if (!cachedBoot) showLoading(true, 'กำลังกู้คืนเซสชัน...');
+  try {
+    const boot = await runCached('bootstrap', {}, { silent: true });
+    applyBootUI(boot);
+    navigate('dashboard');
+  } catch (e) {
+    resetApp();
+  } finally {
+    S.restoring = false;
+    showLoading(false);
+  }
+})();
+
+window.navigate = navigate;
+})();
+</script>
+</body>
+</html>
